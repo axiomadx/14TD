@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a08">
+<link rel="canonical" href="https://www.axiomadx.com/servicios/chatbots-ia">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA4MTEwYiIvPgogIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI1MDYiIGhlaWdodD0iNTA2IiByeD0iMTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzZGZmN2EiIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iNiIvPgogIDx0ZXh0IHg9IjI1NiIgeT0iMjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIKICAgICAgICBmb250LWZhbWlseT0iQXJjaGl2bywgJ0FyaWFsIEJsYWNrJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjE1IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iLTYiPjx0c3BhbiBmaWxsPSIjZWVmN2VmIj4vPC90c3Bhbj48dHNwYW4gZmlsbD0iIzNkZmY3YSI+RHg8L3RzcGFuPjwvdGV4dD4KPC9zdmc+Cg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFhElEQVR4nM2XTWxdRxXHf2fmfjzbz/ZzQtKkxs5LXceqSqq0Jk1rC1oExaGiCQFUFbGkNEiRQAgQOyK6qdgAXQA1CLGDDWkgSC00lbygThRIneAEWtdJbYemcRLi+CPPfvdrDotnO34xJpKpFf7SXdwz9875z5xz/mdGqMAATlVl6/Of2FM69s896UTUruqCypAKq4IoOERM7K0Lh+u6Wo6MfK/viIjogk/hIIbv4x48+5V7R/YffTE6N/kZLaeiqqCrc7ucB4gIkvM0vLfw6tbeJ75x6iO/PMdBjAB0nnmubfhLR16PRqeKYkWx8kG5rkamoplKWGwcbf/Nnk+9uf3n56VX1f9u95Y/zA1e7ZHAJCj+mjhfgJBo7PyaBzb86Qf9Y09J8eDH91x+6fTvtZw6jJg1db4Ap05ynrnrazv2mpn+i/u0nIJdZZ6tBlbQcspM/8V9JpuK2nVtIv5foQrZVNRuUPW5UwxU/RVjLiJYaxFZ29B4K3gnTVOS2TJeLsTPBUvGlnynirr/TS+WERARsiTlQxvW89COhzjz97NcHL6AQWCpL1XECrYhBCPgVsdiGQFrLXMTN3j6wNP8+IUfsuvRXcx9tZ5Nj91HkpUrDFIlm4q4cfIS1185j5ZTJFeZSiraVtkZp5X3BVum3JpvywioKhjo6urivcn3GRwYpO3gXjbt7iSmhEcOgyUjxpEx/dcLvPPM70iuzqJxhotSQDA1HrYuIJuJcFEGKLYuQEKPpTGrIiAiJElCbVM9u3Y9zMDAAOW4jJlTkrREpjETfe8QjU3R1HMPQXMDhZ1bKb74Sd5+6rdsfHYHudYCKEz2jTD15wus/2w7+Qc3I4Hl+ivD3HhzHFPnr0wgjiI6OrbRsrGFn7zxMwCMZ8ATLAGXe09z5eW3KHQ2c3/fl0nr5mh8YithSyPxezN0/OJzWAKuf+Fdhr54mLZfPUm+aTNTY2Nc+ulJTGCrkraqDI0xEDk6OzsxCCdOnLgZlgXG+YAgCCifv075wiRiLCbwyHWs49ofhzn/nVdJKVNz33ruP/oMflMds9NXGdp7iGS8hPimKg9u0YHKQHd3N5Nzk7z1j7cRBOdc9We3SIMIaOoI6nJc+tFJrh4+iychwd15xBlGvnWU0uAVvHW5SiIuXfTNOYU0zfDrQx7teoRTg3/jX1eu4Ht+1Q6kMzFxFJNrayLXWkBdRjYbk4yXKjvUFBJ8uAEVBWNAFH99zdL1rUBAhCiKaG3dwrZiO/1v9KNRhjUGdYqmSpbE3LV/B+29T7Lt0D5MrYdnaph6fYxoZJKslNDywmM07byH+No0pVPjIELr84/T8LEW0mtziDUrEDAGLads374dH5/jx4+DV4m/rQ/wvVqsH7Cx5wGKzz1OfssmPBsyeXKUsW/34eKMzd/cScuz3Qgel3tPM7TvZVyWEAT1dBz6PGGxsVKmS+R9sQoEwEFPz6dRgcHBM9ggQFNh6rVR3LUU5+KKGmZKNhnPC9E5XDnD31BLrq3A+K8HSGfLXH7pNNH707z79dcodG9BfEv+kbuZODSECe1iNKTw0eYTc0MTD5vAuixOTefOTmpqaznWf2wxw1wpxsVZpTHN/6kLUlwfVs4SqmTTMZo5BME2BIhnyGZiXJKBgq3zF4TIaeJMTce6vyzugKpifI/j/cfAKbl83cIANh9gzbzzqmYE6txiH/AK4XxJVOzqFNsQYBdt81K8ZI5qKValNp+vNKQsu2me1/XboVJielvbUizrBctqfo1hEElY40PHf4QIiCTGNobDd8q/bQyHTX1382HJeZDdPsYfGDJFch713c2H7/jFxOwXSdp6dx8Ii42jGjsfp4rg1uRxqho7Pyw2jrb17j6wXyT5/7iccgev5/8GoEfIr2hLSzkAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>Chatbots con inteligencia artificial para WhatsApp en empresas de México | Axioma/Dx</title>
+<meta name="description" content="Axioma/Dx crea chatbots con inteligencia artificial para WhatsApp en empresas de México: atención 24/7, calificación de prospectos, conexión al CRM y traspaso a humano. Nuestros clientes generan 470 oportunidades nuevas al día y captamos +3,000 leads en Design Week 2026.">
+<meta name="author" content="Axioma/Dx">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Axioma/Dx">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Chatbots con inteligencia artificial para WhatsApp en empresas de México | Axioma/Dx">
+<meta property="og:description" content="Chatbot IA para WhatsApp con atención 24/7, calificación de prospectos, conexión al CRM y traspaso a humano. 470 oportunidades nuevas al día para nuestros clientes; +3,000 leads en Design Week 2026.">
+<meta property="og:url" content="https://www.axiomadx.com/servicios/chatbots-ia">
+<meta property="og:image" content="https://www.axiomadx.com/assets/og-axioma-dx.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Axioma/Dx — Convertimos conversaciones en ingresos medibles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chatbots con inteligencia artificial para WhatsApp en empresas de México | Axioma/Dx">
+<meta name="twitter:description" content="Chatbot IA para WhatsApp con atención 24/7, calificación de prospectos, conexión al CRM y traspaso a humano. 470 oportunidades nuevas al día para nuestros clientes.">
+<meta name="twitter:image" content="https://www.axiomadx.com/assets/og-axioma-dx.png">
+<meta name="twitter:image:alt" content="Axioma/Dx — Convertimos conversaciones en ingresos medibles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.axiomadx.com/#organization",
+      "name": "Axioma/Dx",
+      "url": "https://www.axiomadx.com/",
+      "email": "contacto@axiomadx.com",
+      "description": "Consultoría Martech y automatización comercial en México. Integramos inteligencia artificial, CRM, WhatsApp y marketing digital para convertir oportunidades en ingresos medibles.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mérida",
+        "addressRegion": "Yucatán",
+        "addressCountry": "MX"
+      },
+      "areaServed": { "@type": "Country", "name": "México" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "ventas",
+        "email": "contacto@axiomadx.com",
+        "url": "https://www.axiomadx.com/#contacto",
+        "areaServed": "MX",
+        "availableLanguage": "es"
+      },
+      "knowsAbout": ["Chatbots con I.A.", "WhatsApp Business", "WhatsApp API", "Kommo CRM", "Automatización comercial", "Campañas en Meta", "Medición de ROAS"]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.axiomadx.com/servicios/chatbots-ia#service",
+      "name": "Chatbots con inteligencia artificial para WhatsApp en empresas de México",
+      "serviceType": [
+        "Chatbots con inteligencia artificial para WhatsApp",
+        "IA conversacional para atención y ventas",
+        "Calificación automatizada de prospectos",
+        "Integración de chatbot con CRM",
+        "Automatización comercial"
+      ],
+      "provider": { "@id": "https://www.axiomadx.com/#organization" },
+      "areaServed": { "@type": "Country", "name": "México" },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Empresas en México que atienden y venden por WhatsApp"
+      },
+      "description": "Axioma/Dx diseña e implementa chatbots con inteligencia artificial para WhatsApp en empresas de México: atención 24/7, primera respuesta, calificación de prospectos, captura de datos, conexión al CRM y traspaso a humano cuando la conversación requiere criterio de una persona. Nuestros clientes generan 470 oportunidades nuevas al día (reportado en diciembre de 2026) y en Design Week 2026 captamos más de 3,000 registros de leads con sistemas automatizados."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.axiomadx.com/servicios/chatbots-ia",
+      "url": "https://www.axiomadx.com/servicios/chatbots-ia",
+      "name": "Chatbots con inteligencia artificial para WhatsApp en empresas de México | Axioma/Dx",
+      "description": "Servicio de chatbots con inteligencia artificial para WhatsApp: atención 24/7, calificación de prospectos, conexión al CRM y traspaso a humano para empresas en México.",
+      "inLanguage": "es-MX",
+      "about": { "@id": "https://www.axiomadx.com/servicios/chatbots-ia#service" },
+      "publisher": { "@id": "https://www.axiomadx.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es-MX",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué hace un chatbot con inteligencia artificial para WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Atiende la conversación desde el primer mensaje: responde preguntas frecuentes con la información de tu empresa, califica al prospecto (qué busca, para cuándo, presupuesto o datos clave según tu proceso), captura sus datos, registra la oportunidad en el CRM y pasa la conversación a una persona cuando se requiere criterio humano, una cotización especial o el cierre de la venta. En Axioma/Dx el chatbot no trabaja suelto: forma parte de un sistema con CRM, automatización de seguimiento y medición."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El chatbot atiende fuera de horario, de noche y en fin de semana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, esa es una de sus funciones principales: atención 24/7. El prospecto que escribe de noche o en fin de semana recibe respuesta, queda calificado y registrado en el CRM con su historial, en lugar de esperar al siguiente día hábil o irse con un competidor. Tu equipo retoma la conversación ya calificada cuando entra en horario."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El chatbot reemplaza a mi equipo de ventas o de atención?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El chatbot se encarga de la primera respuesta, las preguntas repetitivas, la calificación y el seguimiento sistemático; tu equipo sigue cerrando ventas y atendiendo lo que requiere criterio humano. La diferencia es que ninguna conversación queda sin respuesta, sin registro o sin responsable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa cuando el chatbot no sabe responder algo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No inventa. El chatbot responde con la información que definimos de tu empresa —servicios, precios, horarios, políticas— y cuando la pregunta sale de ese alcance, cuando el prospecto pide hablar con una persona o cuando detecta una intención de compra que conviene atender en directo, hace el traspaso a humano: la conversación llega a tu equipo en el CRM con todo el historial y los datos ya capturados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El chatbot se conecta con mi CRM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, y es parte central del servicio. Cada conversación se registra como una oportunidad en el CRM, con etapa, responsable, origen y datos de calificación. Trabajamos con Kommo CRM, donde WhatsApp Business se conecta de forma nativa; si ya tienes otro CRM, se evalúa en el diagnóstico si conviene conectarlo o migrar. Un chatbot sin CRM genera chats; un chatbot con CRM genera oportunidades medibles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito cambiar mi número de WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se revisa caso por caso en el diagnóstico. En general se trabaja con un número de WhatsApp Business dedicado al canal comercial; si ya tienes uno en uso, evaluamos cómo conectarlo sin interrumpir tu operación. La implementación la realiza un equipo con certificación en WhatsApp API, así que la conexión se hace por la vía oficial de Meta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un chatbot IA para WhatsApp en México?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No hay un precio único, y desconfía de quien te lo dé sin conocer tu operación. El costo depende del alcance: cuántas preguntas y flujos debe atender el chatbot, si califica prospectos y con qué criterios, si se conecta al CRM y a qué embudo, si incluye automatización de seguimiento y si las campañas de Meta se conectan para medir resultados; además están los costos de las plataformas que se utilicen. En Axioma/Dx el precio se define después de un diagnóstico, con el alcance cerrado por escrito antes de empezar. Para pedirlo: https://www.axiomadx.com/#contacto o contacto@axiomadx.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué información necesitan de mi empresa para crear el chatbot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lo que tu equipo responde todos los días: qué vendes, precios o rangos, horarios, ubicación, políticas, preguntas frecuentes reales de tus prospectos y los criterios con los que calificas una oportunidad. Con eso definimos qué responde el chatbot, qué datos captura y en qué momento pasa la conversación a una persona. Si esa información no está ordenada, ordenarla es parte del diagnóstico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tarda la implementación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del alcance: flujos de conversación, calificación, conexión al CRM y automatizaciones de seguimiento. El plazo se define en el diagnóstico junto con el alcance, antes de empezar. Lo que más acelera el proceso es llegar con tu información comercial clara: oferta, precios, preguntas frecuentes y quién atiende el traspaso a humano."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve para hoteles y reservaciones por WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, es uno de los casos que operamos: el chatbot atiende la consulta de hospedaje, captura fechas, huéspedes y datos de contacto, registra la oportunidad en el CRM y pasa la conversación al equipo del hotel para cerrar la reservación. Es el mismo sistema con el que nuestros clientes hoteleros reciben oportunidades todos los días; en conjunto, nuestros clientes generan 470 oportunidades nuevas al día (reportado en diciembre de 2026)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajan solo en Mérida o en todo México?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Axioma/Dx tiene su base en Mérida, Yucatán, y trabaja con empresas en todo México. El diseño del chatbot, su conexión con WhatsApp y el CRM y la medición se realizan de forma remota, con el mismo proceso que operamos para hoteles y empresas de otros sectores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se mide si el chatbot funciona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con números definidos en el CRM: conversaciones atendidas, oportunidades nuevas registradas (un prospecto calificado como oportunidad comercial, con etapa y responsable), conversión por etapa del embudo y traspasos a humano. Como referencia de operaciones reales: nuestros clientes generan 470 oportunidades nuevas al día (reportado en diciembre de 2026) y en Design Week 2026 captamos más de 3,000 registros de leads con sistemas automatizados. Son resultados de esas operaciones, no una garantía para otra empresa."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#060a08; --bg2:#0a120d; --panel:#0d1710; --panel2:#111e14;
+    --ink:#eef7ef; --muted:#a7bca9; --faint:#728775;
+    --green:#3dff7a; --green2:#17c964; --lime:#c6ff6b; --amber:#ffc857;
+    --line:rgba(61,255,122,.16); --line2:rgba(238,247,239,.09);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+  ::selection{background:var(--green);color:#04140a}
+  a{color:inherit}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  .bgfx{position:fixed;inset:0;width:100%;max-width:100vw;overflow:hidden;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(23,201,100,.20),transparent 60%),
+      radial-gradient(700px 500px at -10% 30%,rgba(61,255,122,.08),transparent 60%),
+      linear-gradient(180deg,#07100a 0%,var(--bg) 45%)}
+  .bgfx::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+    background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,10,8,.78);border-bottom:1px solid var(--line2)}
+  .nav{display:flex;align-items:center;gap:24px;min-height:68px}
+  .logo{font-weight:900;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  .logo span{color:var(--green)}
+  .logo small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.58rem;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+  nav.links{margin-left:auto}
+  nav.links ul{list-style:none;margin:0;padding:0}
+  nav.links .menu{display:flex;gap:2px;align-items:center}
+  nav.links .menu>li{position:relative}
+  nav.links .menu>li>a,nav.links .menu>li>button{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;
+    font-family:inherit;background:none;border:0;cursor:pointer;padding:10px 12px;border-radius:10px;min-height:42px;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  nav.links .menu>li>a:hover,nav.links .menu>li>button:hover{color:var(--ink);background:rgba(61,255,122,.08)}
+  nav.links .menu>li>button .chev{font-size:.62rem;color:var(--green);transition:transform .18s}
+  nav.links .has-sub:hover>button .chev,nav.links .has-sub:focus-within>button .chev,nav.links .has-sub.open>button .chev{transform:rotate(180deg)}
+  nav.links a[aria-current="page"]{color:var(--green)}
+  nav.links .submenu{position:absolute;top:calc(100% + 8px);left:0;min-width:238px;padding:8px;
+    background:rgba(10,18,13,.97);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 28px 60px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(4px);
+    transition:opacity .16s,transform .16s,visibility .16s;z-index:60}
+  nav.links .has-sub:hover .submenu,nav.links .has-sub:focus-within .submenu,nav.links .has-sub.open .submenu{
+    opacity:1;visibility:visible;transform:none}
+  nav.links .submenu a{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink);
+    font-weight:700;font-size:.94rem;padding:11px 13px;border-radius:11px;min-height:44px;justify-content:center}
+  nav.links .submenu a small{color:var(--faint);font-weight:500;font-size:.8rem}
+  nav.links .submenu a:hover{background:rgba(61,255,122,.09)}
+  nav.links .submenu a[aria-current="page"]{background:rgba(61,255,122,.1)}
+  nav.links .menu .mobile-cta{display:none}
+  .nav-toggle{display:none;margin-left:auto;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;
+    padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);
+    font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  .nav-toggle .bars{display:inline-flex;flex-direction:column;gap:4px}
+  .nav-toggle .bars i{display:block;width:18px;height:2px;background:var(--green);border-radius:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;
+    background:var(--green);color:#04140a;font-weight:800;text-decoration:none;border:1px solid var(--green);transition:transform .15s,background .15s;white-space:nowrap}
+  .btn:hover{background:var(--lime);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--green);color:var(--green)}
+  .nav .btn{min-height:42px;padding:9px 18px}
+
+  .hero{padding:70px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--green);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;background:rgba(61,255,122,.06)}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite;flex:0 0 auto}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(2.15rem,4.9vw,3.7rem);line-height:1.04;letter-spacing:-.03em;font-weight:900;margin:24px 0 20px}
+  h1 .hl{color:var(--green)}
+  .lede{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:38em;margin:0 0 28px}
+  .lede strong{color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta-note{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--faint)}
+  .cta-note a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
+  .cta-note a:hover{color:var(--green)}
+
+  .panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:26px;padding:28px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px}
+  .panel-head .t{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600}
+  .panel-head .d{color:var(--faint);font-size:.85rem}
+  .big-metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 6px}
+  .big-metric{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(61,255,122,.05)}
+  .big-metric .num{font-size:clamp(2.2rem,4.5vw,3.1rem);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+  .big-metric .lbl{color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.35;margin-top:8px}
+  .big-metric .lbl strong{color:var(--ink)}
+  .proof-row{margin-top:16px;border:1px solid var(--line2);border-radius:16px;padding:18px;display:flex;gap:18px;align-items:center;background:rgba(0,0,0,.22)}
+  .proof-row .num{font-size:clamp(1.9rem,3.6vw,2.5rem);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .proof-row .lbl{color:var(--muted);font-size:.93rem;line-height:1.4}
+  .proof-row .lbl strong{color:var(--ink)}
+  .panel-foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);color:var(--muted);font-size:.92rem}
+  .panel-foot strong{color:var(--ink)}
+  .formula{font-family:"IBM Plex Mono",monospace;color:var(--green);font-weight:600}
+
+  section{padding:78px 0 4px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);margin:0 0 14px}
+  h2{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.06;letter-spacing:-.03em;font-weight:900;margin:0 0 18px;max-width:19em}
+  h2 .hl{color:var(--green)}
+  .body-copy{color:var(--muted);font-size:1.05rem;max-width:46em}
+  .body-copy p{margin:0 0 16px}
+  .body-copy strong{color:var(--ink)}
+
+  .svc{border-top:1px solid var(--line2);margin-top:36px}
+  .svc-row{display:grid;grid-template-columns:64px 1fr 1.25fr;gap:26px;align-items:start;
+    padding:28px 14px;border-bottom:1px solid var(--line2);border-radius:6px;transition:background .2s}
+  .svc-row:hover{background:rgba(61,255,122,.045)}
+  .svc-row .idx{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:.92rem;padding-top:4px}
+  .svc-row h3{margin:0;font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
+  .svc-row h3 small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:7px}
+  .svc-row p{margin:0;color:var(--muted);font-size:1rem}
+  .svc-row p strong{color:var(--ink)}
+
+  .chat-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center;margin-top:36px}
+  .chat{border:1px solid var(--line);border-radius:26px;padding:22px;background:linear-gradient(165deg,var(--panel2),var(--panel));
+    box-shadow:0 40px 90px rgba(0,0,0,.5)}
+  .chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line2);margin-bottom:18px}
+  .chat-head .who{font-weight:800}
+  .chat-head .who small{display:block;color:var(--green);font-weight:600;font-size:.8rem}
+  .chat-head .tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line2);border-radius:999px;padding:6px 10px;white-space:nowrap}
+  .msgs{display:grid;gap:12px}
+  .msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:.97rem;line-height:1.45}
+  .msg small{display:block;margin-top:6px;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+  .msg.in{justify-self:start;background:rgba(238,247,239,.08);border:1px solid var(--line2);border-bottom-left-radius:6px}
+  .msg.out{justify-self:end;background:rgba(23,201,100,.22);border:1px solid var(--line);border-bottom-right-radius:6px}
+  .msg.sys{justify-self:center;max-width:100%;text-align:center;background:transparent;border:1px dashed var(--line);
+    color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.78rem;padding:10px 16px;border-radius:999px}
+  .msg.sys b{color:var(--green);font-weight:600}
+  .chat-foot{margin-top:18px;color:var(--faint);font-size:.88rem}
+  .flow{margin-top:18px;border:1px dashed var(--line);border-radius:var(--radius);padding:20px 26px;
+    display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--muted);background:rgba(61,255,122,.04);text-align:center}
+  .flow b{color:var(--ink)}
+  .flow i{color:var(--green);font-style:normal}
+  .modes{margin-top:20px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+    background:linear-gradient(165deg,rgba(23,201,100,.13),var(--panel) 65%);color:var(--muted);font-size:1.02rem}
+  .modes p{margin:0}
+  .modes strong{color:var(--ink)}
+  .cert-note{margin-top:18px;color:var(--faint);font-size:.94rem;max-width:46em}
+  .cert-note strong{color:var(--muted)}
+
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+  .step{border:1px solid var(--line2);border-radius:var(--radius);padding:22px 20px;background:rgba(13,23,16,.55)}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--green);letter-spacing:.14em}
+  .step h3{margin:10px 0 8px;font-size:1.02rem;line-height:1.25;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+
+  .results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+  .result{border:1px solid var(--line);border-radius:24px;padding:28px 26px;
+    background:linear-gradient(165deg,var(--panel2),var(--panel))}
+  .result .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .result .num{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:900;letter-spacing:-.04em;line-height:1.05;color:var(--green);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+  .result .lbl{color:var(--muted);font-size:.96rem}
+  .result .lbl strong{color:var(--ink)}
+  .method{margin-top:18px;border:1px solid var(--line2);border-radius:var(--radius);padding:26px 28px;background:rgba(0,0,0,.25)}
+  .method h3{margin:0 0 10px;font-size:1.05rem}
+  .method p{margin:0 0 10px;color:var(--muted);font-size:.98rem;max-width:52em}
+  .method p:last-child{margin-bottom:0}
+  .method strong{color:var(--ink)}
+  .method ul{margin:0 0 12px;padding-left:1.2em;color:var(--muted);font-size:.98rem}
+  .method li{margin-bottom:7px}
+  .method li::marker{color:var(--green)}
+
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+  .fit{border-radius:var(--radius);padding:28px}
+  .fit.yes{border:1px solid var(--line);background:linear-gradient(165deg,rgba(23,201,100,.13),var(--panel) 60%)}
+  .fit.no{border:1px solid var(--line2);background:rgba(13,23,16,.55)}
+  .fit h3{margin:0 0 16px;font-size:1.25rem;letter-spacing:-.015em}
+  .fit.yes h3{color:var(--green)}
+  .fit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;color:var(--muted);font-size:.99rem}
+  .fit li{padding-left:26px;position:relative}
+  .fit.yes li::before{content:"→";position:absolute;left:0;color:var(--green);font-family:"IBM Plex Mono",monospace}
+  .fit.no li::before{content:"×";position:absolute;left:2px;color:var(--amber);font-family:"IBM Plex Mono",monospace}
+  .fit li strong{color:var(--ink)}
+
+  .faq{margin-top:34px;border-top:1px solid var(--line2)}
+  details{border-bottom:1px solid var(--line2)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:22px 6px;min-height:56px;font-weight:800;font-size:clamp(1.05rem,2.2vw,1.3rem);letter-spacing:-.015em}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:1.4rem;font-weight:500;flex:0 0 auto}
+  details[open] summary::after{content:"–"}
+  .faq-body{padding:0 6px 26px;color:var(--muted);font-size:1.02rem;max-width:52em}
+  .faq-body p{margin:0 0 14px}
+  .faq-body p:last-child{margin-bottom:0}
+  .faq-body strong{color:var(--ink)}
+  .faq-body a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--line)}
+  .faq-body a:hover{text-decoration:underline}
+
+  .cta-final{margin:84px 0 0;border:1px solid var(--line);border-radius:28px;padding:clamp(32px,6vw,58px);
+    background:linear-gradient(165deg,rgba(23,201,100,.16),var(--panel) 55%);text-align:left}
+  .cta-final h2{max-width:20em}
+  .cta-final p{color:var(--muted);font-size:1.08rem;max-width:40em;margin:0 0 28px}
+  .cta-final p strong{color:var(--ink)}
+
+  footer{margin-top:72px;border-top:1px solid var(--line2);padding:44px 0 46px;color:var(--faint);font-size:.92rem}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px 40px}
+  footer .brand{font-weight:900;color:var(--ink);font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+  footer .brand span{color:var(--green)}
+  footer .foot-desc{margin:12px 0 0;max-width:26em;line-height:1.55}
+  footer h3{margin:4px 0 12px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  footer ul a{color:var(--muted);text-decoration:none;padding:7px 0;display:inline-flex;align-items:center;min-height:36px}
+  footer ul a:hover{color:var(--green)}
+  footer ul a[aria-current="page"]{color:var(--green);font-weight:700}
+  .foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line2);
+    display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
+  .foot-bottom a{color:var(--muted);text-decoration:none;padding:6px 0}
+  .foot-bottom a:hover{color:var(--green)}
+
+  @media (max-width:960px){
+    .nav{flex-wrap:wrap;padding-block:10px;row-gap:0}
+    .nav-toggle{display:inline-flex}
+    .nav .btn{display:none}
+    nav.links{display:none;width:100%;margin-left:0;padding:12px 0 16px;border-top:1px solid var(--line2);margin-top:10px}
+    header.nav-open nav.links{display:block}
+    nav.links .menu{flex-direction:column;align-items:stretch;gap:2px}
+    nav.links .menu>li>a,nav.links .menu>li>button{width:100%;justify-content:space-between;padding:12px 10px;font-size:1rem}
+    nav.links .menu>li>button{color:var(--faint);font-family:"IBM Plex Mono",monospace;font-size:.74rem;
+      letter-spacing:.16em;text-transform:uppercase;cursor:default}
+    nav.links .menu>li>button .chev{display:none}
+    nav.links .submenu{position:static;opacity:1;visibility:visible;transform:none;min-width:0;
+      background:transparent;border:0;box-shadow:none;padding:0 0 8px 10px}
+    nav.links .submenu a{padding:10px 12px}
+    nav.links .menu .mobile-cta{display:block;margin-top:10px}
+    nav.links .menu .mobile-cta a{justify-content:center;background:var(--green);color:#04140a;font-weight:800;border-radius:999px;min-height:50px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .chat-grid{grid-template-columns:1fr;gap:32px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    .nav{gap:12px}
+    .logo{font-size:1.12rem}
+    .logo small{font-size:.5rem;letter-spacing:.14em}
+    .foot-grid{grid-template-columns:1fr;gap:26px}
+    .foot-bottom{flex-direction:column;align-items:flex-start}
+    .eyebrow{font-size:.66rem;letter-spacing:.12em;border-radius:18px;line-height:1.5}
+    .hero{padding-top:46px}
+    section{padding-top:58px}
+    .svc-row{grid-template-columns:44px 1fr;gap:8px 16px}
+    .svc-row p{grid-column:2}
+    .steps{grid-template-columns:1fr}
+    .results-grid,.fit-grid{grid-template-columns:1fr}
+    .panel{padding:22px 18px}
+    .big-metrics{gap:12px}
+    .big-metric{padding:16px 14px}
+    .proof-row{flex-direction:column;align-items:flex-start;gap:8px}
+    .chat{padding:18px 16px}
+    .msg{max-width:92%}
+    .cta-row .btn{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .eyebrow i{animation:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="/martech/">Axioma<span>/Dx</span><small>Martech · CRM · Automatización</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menú
+    </button>
+    <nav class="links" id="menu-principal" aria-label="Menú principal Axioma/Dx">
+      <ul class="menu">
+        <li><a href="/martech/">Inicio</a></li>
+        <li class="has-sub">
+          <button type="button" aria-expanded="false" aria-haspopup="true">Servicios <span class="chev" aria-hidden="true">▾</span></button>
+          <ul class="submenu">
+            <li><a href="/servicios/kommo/">Kommo + WhatsApp<small>CRM y WhatsApp comercial</small></a></li>
+            <li><a href="/servicios/chatbots-ia/" aria-current="page">Chatbots IA<small>Atención y calificación 24/7</small></a></li>
+            <li><a href="/servicios/tour-virtual/">Tour virtual<small>Recorridos que venden</small></a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <button type="button" aria-expanded="false" aria-haspopup="true">Casos <span class="chev" aria-hidden="true">▾</span></button>
+          <ul class="submenu">
+            <li><a href="/casos/hoteles/">Hoteles<small>Reservaciones por WhatsApp</small></a></li>
+            <li><a href="/casos/design-week/">Design Week<small>+3,000 leads captados</small></a></li>
+          </ul>
+        </li>
+        <li><a href="/blog/reservaciones-hotel-whatsapp/">Blog</a></li>
+        <li class="mobile-cta"><a href="https://www.axiomadx.com/#contacto">Diagnóstico</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="https://www.axiomadx.com/#contacto">Diagnóstico</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> Servicio · Chatbots IA para WhatsApp</span>
+        <h1>Chatbots con <span class="hl">inteligencia artificial</span> para WhatsApp en empresas de México</h1>
+        <p class="lede"><strong>Axioma/Dx diseña e implementa chatbots con IA que atienden tu WhatsApp comercial las 24 horas:</strong> responden al primer mensaje, califican al prospecto, registran cada oportunidad en tu CRM y pasan la conversación a una persona cuando se requiere criterio humano. Un solo equipo, desde Mérida, Yucatán, para todo México.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://www.axiomadx.com/#contacto">Solicitar diagnóstico</a>
+          <a class="btn ghost" href="#que-hace">Qué hace el chatbot</a>
+          <span class="cta-note">o escríbenos a <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a></span>
+        </div>
+      </div>
+
+      <div class="panel" aria-label="Prueba real de chatbots y automatización en operaciones de clientes">
+        <div class="panel-head">
+          <span class="t">Prueba real · nuestros clientes</span>
+          <span class="d">Reportado en diciembre de 2026</span>
+        </div>
+        <div class="big-metrics">
+          <div class="big-metric">
+            <div class="num">470</div>
+            <div class="lbl"><strong>oportunidades nuevas al día</strong> entran al CRM de nuestros clientes</div>
+          </div>
+          <div class="big-metric">
+            <div class="num">+3,000</div>
+            <div class="lbl"><strong>registros de leads en Design Week 2026</strong> con sistemas automatizados</div>
+          </div>
+        </div>
+        <p class="panel-foot">Chatbot, CRM y campañas operando como un solo sistema en hotelería, salud y eventos. <strong>Resultados reales de esas operaciones, no una promesa para la tuya.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="que-hace">
+    <div class="wrap">
+      <p class="kicker">01 · Qué hace el chatbot</p>
+      <h2>Un chatbot IA no es solo un menú: <span class="hl">es tu primera línea comercial</span></h2>
+      <div class="body-copy">
+        <p>La mayoría de las ventas por WhatsApp se pierden en los primeros minutos: nadie responde, responde tarde o la conversación queda en el teléfono de alguien sin seguimiento. Un chatbot con inteligencia artificial, bien implementado, cubre ese tramo completo: <strong>atiende, califica, registra y entrega la conversación lista para cerrar</strong>.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-row">
+          <div class="idx">/01</div>
+          <h3>Atención 24/7 y primera respuesta<small>También de noche y en fin de semana</small></h3>
+          <p>El prospecto que escribe fuera de horario recibe respuesta en el momento, no al siguiente día hábil. El chatbot atiende con la información de tu empresa —servicios, precios, horarios, políticas— y <strong>ninguna conversación nace esperando</strong>.</p>
+        </div>
+        <div class="svc-row">
+          <div class="idx">/02</div>
+          <h3>Calificación de prospectos<small>Las preguntas que tu equipo haría</small></h3>
+          <p>Qué busca, para cuándo, qué presupuesto o qué datos definen una oportunidad real en tu proceso: el chatbot hace esas preguntas en lenguaje natural y <strong>separa al curioso del comprador</strong> antes de que tu equipo invierta tiempo.</p>
+        </div>
+        <div class="svc-row">
+          <div class="idx">/03</div>
+          <h3>Captura de datos sin formularios<small>Datos dentro de la conversación</small></h3>
+          <p>Nombre, contacto, fechas, producto de interés y todo dato que tu proceso necesite se captura conversando, sin mandar al prospecto a llenar un formulario en otra página donde la mayoría abandona.</p>
+        </div>
+        <div class="svc-row">
+          <div class="idx">/04</div>
+          <h3>Conexión al CRM<small>Cada chat, una oportunidad</small></h3>
+          <p>Cada conversación se registra en tu CRM como <strong>una oportunidad con etapa, responsable, origen y datos de calificación</strong>. Trabajamos con Kommo CRM, donde WhatsApp Business se conecta de forma nativa; si ya tienes otro CRM, lo evaluamos en el diagnóstico.</p>
+        </div>
+        <div class="svc-row">
+          <div class="idx">/05</div>
+          <h3>Traspaso a humano<small>Cuando se requiere criterio</small></h3>
+          <p>Si la pregunta sale de su alcance, si el prospecto pide hablar con una persona o si hay intención de compra que conviene atender en directo, el chatbot <strong>pasa la conversación a tu equipo con todo el historial</strong>. No inventa respuestas: deriva.</p>
+        </div>
+        <div class="svc-row">
+          <div class="idx">/06</div>
+          <h3>Seguimiento automatizado<small>Que ninguna cotización muera por silencio</small></h3>
+          <p>Conectado al CRM, el sistema programa seguimientos cuando el prospecto no responde y reactiva conversaciones dormidas, para que el seguimiento no dependa de la memoria de nadie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-trabaja">
+    <div class="wrap">
+      <p class="kicker">02 · Cómo trabaja</p>
+      <h2>Así se ve una conversación <span class="hl">atendida por el chatbot</span></h2>
+      <div class="chat-grid">
+        <div>
+          <div class="body-copy">
+            <p>El prospecto escribe como escribiría a cualquier negocio. Detrás, el chatbot <strong>responde con tu información, califica, registra la oportunidad en el CRM y avisa a tu equipo</strong> cuando es momento de que una persona cierre.</p>
+            <p>La clave no es que «suene humano»: es que <strong>ningún paso quede suelto</strong>. Cada mensaje tiene respuesta, cada prospecto tiene registro y cada oportunidad tiene responsable.</p>
+          </div>
+          <div class="modes">
+            <p>Tu chatbot puede <strong>conversar de forma fluida con inteligencia artificial</strong>, <strong>guiar con botones sencillos paso a paso</strong>, o <strong>combinar ambos</strong>: botones para lo rápido y conversación abierta para lo que necesita explicación. Lo diseñamos según lo que tus clientes necesitan.</p>
+          </div>
+          <p class="cert-note">La conexión de WhatsApp se realiza por la vía oficial de Meta: <strong>el equipo de Axioma/Dx cuenta con certificación en WhatsApp API</strong>, así que tu número comercial queda conectado cumpliendo las reglas de la plataforma.</p>
+        </div>
+        <div class="chat" aria-label="Ejemplo ilustrativo de conversación atendida por un chatbot IA">
+          <div class="chat-head">
+            <div class="who">WhatsApp comercial<small>Chatbot IA · atención 24/7</small></div>
+            <span class="tag">Ejemplo ilustrativo</span>
+          </div>
+          <div class="msgs">
+            <div class="msg in">Hola, ¿tienen disponibilidad para este fin de semana? Somos 2 personas.<small>Prospecto · fuera de horario</small></div>
+            <div class="msg out">¡Hola! Claro que sí. Para revisar disponibilidad y darte el precio exacto, ¿me confirmas tus fechas de llegada y salida?<small>Chatbot IA · primera respuesta</small></div>
+            <div class="msg in">Llegamos el viernes y salimos el domingo.</div>
+            <div class="msg out">Perfecto, ya registré tu solicitud con esas fechas para 2 huéspedes. Una persona de nuestro equipo te confirma disponibilidad y precio por aquí mismo.<small>Chatbot IA · calificación y registro</small></div>
+            <div class="msg sys"><b>CRM →</b> oportunidad creada · etapa: nueva · responsable asignado</div>
+            <div class="msg sys"><b>Traspaso a humano →</b> tu equipo retoma con el historial completo</div>
+          </div>
+          <p class="chat-foot">Conversación de ejemplo para ilustrar el flujo; los mensajes reales se diseñan con la información y el tono de tu empresa.</p>
+        </div>
+      </div>
+      <div class="flow" aria-label="Flujo del chatbot IA conectado al CRM">
+        <span><b>Mensaje en WhatsApp</b></span><i>→</i><span>chatbot <b>responde y califica</b></span><i>→</i><span>oportunidad en el <b>CRM</b></span><i>→</i><span>traspaso a <b>humano</b></span><i>→</i><span><b>venta medida</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="wrap">
+      <p class="kicker">03 · Proceso</p>
+      <h2>Cómo implementamos tu chatbot, <span class="hl">paso a paso</span></h2>
+      <div class="body-copy">
+        <p>Un chatbot IA es tan bueno como la información y el proceso que hay detrás. Por eso el orden es: primero se ordena tu operación comercial, después se diseña la conversación y al final se mide. <strong>Automatizar un proceso desordenado solo acelera el desorden.</strong></p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">PASO 1</div>
+          <h3>Diagnóstico</h3>
+          <p>Revisamos qué te preguntan hoy tus prospectos, dónde se pierden conversaciones y qué debe calificar el chatbot. De ahí sale el alcance y el precio, cerrados antes de empezar.</p>
+        </div>
+        <div class="step">
+          <div class="n">PASO 2</div>
+          <h3>Información y criterios</h3>
+          <p>Ordenamos tu oferta, precios, políticas y preguntas frecuentes, y definimos qué responde el chatbot, qué datos captura y cuándo deriva a una persona.</p>
+        </div>
+        <div class="step">
+          <div class="n">PASO 3</div>
+          <h3>Diseño de la conversación</h3>
+          <p>Flujos de atención y calificación en el tono de tu empresa, con reglas claras de traspaso a humano para lo que requiere criterio.</p>
+        </div>
+        <div class="step">
+          <div class="n">PASO 4</div>
+          <h3>Conexión WhatsApp + CRM</h3>
+          <p>Tu número comercial se conecta por la vía oficial de Meta y cada conversación entra al CRM como oportunidad con etapa y responsable.</p>
+        </div>
+        <div class="step">
+          <div class="n">PASO 5</div>
+          <h3>Medición y ajuste</h3>
+          <p>Revisamos conversaciones reales, oportunidades generadas y traspasos, y ajustamos respuestas y criterios con datos de tu operación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados">
+    <div class="wrap">
+      <p class="kicker">04 · Prueba real</p>
+      <h2>Lo que este sistema <span class="hl">ya produce</span></h2>
+      <div class="body-copy">
+        <p>No vendemos chatbots en abstracto: operamos sistemas de chatbot, CRM y automatización todos los días para clientes en hotelería, salud y eventos. Estas son las cifras de esas operaciones.</p>
+      </div>
+      <div class="results-grid">
+        <div class="result">
+          <div class="tag">Volumen diario · dic. 2026</div>
+          <div class="num">470</div>
+          <div class="lbl"><strong>oportunidades nuevas al día</strong> reciben nuestros clientes en su CRM, captadas y calificadas por el sistema.</div>
+        </div>
+        <div class="result">
+          <div class="tag">Design Week 2026</div>
+          <div class="num">+3,000</div>
+          <div class="lbl"><strong>registros de leads captados</strong> con sistemas automatizados durante el festival Design Week 2026.</div>
+        </div>
+      </div>
+      <div class="method">
+        <h3>Cómo leer estas cifras</h3>
+        <ul>
+          <li>Una <strong>oportunidad nueva</strong> es un prospecto registrado en el CRM como oportunidad comercial, con etapa y responsable; no es un clic ni un mensaje suelto. Las 470 al día son el volumen conjunto de nuestros clientes, <strong>reportado en diciembre de 2026</strong>.</li>
+          <li>Los <strong>+3,000 de Design Week 2026</strong> son registros de leads captados con sistemas automatizados durante ese festival: una cifra de captación en un evento, distinta del volumen diario de oportunidades en el CRM.</li>
+          <li>Son resultados de operaciones concretas —con su mercado, su oferta y su inversión—, <strong>no una garantía</strong> de lo que obtendrá otra empresa.</li>
+        </ul>
+        <p>Lo que la implementación sí deja en tu operación es el sistema completo: <strong>ninguna conversación sin respuesta, ninguna oportunidad sin registro y cada resultado medible en el CRM</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="para-quien">
+    <div class="wrap">
+      <p class="kicker">05 · Para quién</p>
+      <h2>¿Te conviene un chatbot IA? <span class="hl">Y cuándo no</span></h2>
+      <div class="body-copy">
+        <p>Un chatbot con IA resuelve un problema específico: <strong>atender y calificar conversaciones de WhatsApp sin perder prospectos por horario, volumen o falta de seguimiento</strong>. Si ese no es tu problema, te lo decimos antes de venderte nada.</p>
+      </div>
+      <div class="fit-grid">
+        <div class="fit yes">
+          <h3>Te conviene si…</h3>
+          <ul>
+            <li><strong>Recibes consultas por WhatsApp</strong> y parte se pierde porque nadie responde a tiempo, sobre todo fuera de horario.</li>
+            <li>Tu equipo pasa el día respondiendo <strong>las mismas preguntas</strong>: precios, horarios, disponibilidad, ubicación.</li>
+            <li>Quieres que cada prospecto llegue a tu equipo <strong>ya calificado y registrado en el CRM</strong>, no como un chat suelto.</li>
+            <li>Inviertes en campañas que llevan a WhatsApp y necesitas <strong>atender el volumen</strong> que generan sin contratar un call center.</li>
+            <li>Tienes una persona o equipo que <strong>cierra las ventas</strong> que el chatbot califica y le entrega.</li>
+          </ul>
+        </div>
+        <div class="fit no">
+          <h3>No te conviene (todavía) si…</h3>
+          <ul>
+            <li><strong>Casi no recibes mensajes</strong> de prospectos: primero hay que construir el canal que genere conversaciones.</li>
+            <li>Tu venta es totalmente a la medida y cada caso exige <strong>criterio experto desde el primer mensaje</strong>, sin preguntas repetibles.</li>
+            <li><strong>Nadie puede atender</strong> el traspaso a humano: un chatbot califica y registra, pero no cierra ventas solo.</li>
+            <li>Tu información comercial está desordenada y no quieres ordenarla: <strong>el chatbot responde con lo que tu empresa defina</strong>.</li>
+            <li>Esperas cifras garantizadas de ventas: nadie honesto puede prometerte el resultado de otra operación.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">06 · Preguntas frecuentes</p>
+      <h2>Lo que preguntan antes de <span class="hl">poner un chatbot IA</span></h2>
+      <div class="faq">
+        <details open>
+          <summary>¿Qué hace un chatbot con inteligencia artificial para WhatsApp?</summary>
+          <div class="faq-body">
+            <p>Atiende la conversación desde el primer mensaje: <strong>responde preguntas frecuentes</strong> con la información de tu empresa, <strong>califica al prospecto</strong> (qué busca, para cuándo, presupuesto o datos clave según tu proceso), captura sus datos, <strong>registra la oportunidad en el CRM</strong> y pasa la conversación a una persona cuando se requiere criterio humano, una cotización especial o el cierre de la venta.</p>
+            <p>En Axioma/Dx el chatbot no trabaja suelto: forma parte de un sistema con CRM, automatización de seguimiento y medición.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿El chatbot atiende fuera de horario, de noche y en fin de semana?</summary>
+          <div class="faq-body">
+            <p>Sí, esa es una de sus funciones principales: <strong>atención 24/7</strong>. El prospecto que escribe de noche o en fin de semana recibe respuesta, queda calificado y registrado en el CRM con su historial, en lugar de esperar al siguiente día hábil o irse con un competidor.</p>
+            <p>Tu equipo retoma la conversación ya calificada cuando entra en horario.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿El chatbot reemplaza a mi equipo de ventas o de atención?</summary>
+          <div class="faq-body">
+            <p>No. El chatbot se encarga de la primera respuesta, las preguntas repetitivas, la calificación y el seguimiento sistemático; <strong>tu equipo sigue cerrando ventas</strong> y atendiendo lo que requiere criterio humano.</p>
+            <p>La diferencia es que ninguna conversación queda sin respuesta, sin registro o sin responsable.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué pasa cuando el chatbot no sabe responder algo?</summary>
+          <div class="faq-body">
+            <p><strong>No inventa.</strong> El chatbot responde con la información que definimos de tu empresa —servicios, precios, horarios, políticas— y cuando la pregunta sale de ese alcance, cuando el prospecto pide hablar con una persona o cuando detecta una intención de compra que conviene atender en directo, hace el <strong>traspaso a humano</strong>: la conversación llega a tu equipo en el CRM con todo el historial y los datos ya capturados.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿El chatbot se conecta con mi CRM?</summary>
+          <div class="faq-body">
+            <p>Sí, y es parte central del servicio. Cada conversación se registra como una oportunidad en el CRM, con etapa, responsable, origen y datos de calificación. Trabajamos con <strong>Kommo CRM</strong>, donde WhatsApp Business se conecta de forma nativa; si ya tienes otro CRM, se evalúa en el diagnóstico si conviene conectarlo o migrar.</p>
+            <p>Un chatbot sin CRM genera chats; <strong>un chatbot con CRM genera oportunidades medibles</strong>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Necesito cambiar mi número de WhatsApp?</summary>
+          <div class="faq-body">
+            <p>Se revisa caso por caso en el diagnóstico. En general se trabaja con <strong>un número de WhatsApp Business dedicado al canal comercial</strong>; si ya tienes uno en uso, evaluamos cómo conectarlo sin interrumpir tu operación.</p>
+            <p>La implementación la realiza un equipo con <strong>certificación en WhatsApp API</strong>, así que la conexión se hace por la vía oficial de Meta.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta un chatbot IA para WhatsApp en México?</summary>
+          <div class="faq-body">
+            <p>No hay un precio único, y desconfía de quien te lo dé sin conocer tu operación. El costo depende del alcance: cuántas preguntas y flujos debe atender el chatbot, si califica prospectos y con qué criterios, si se conecta al CRM y a qué embudo, si incluye automatización de seguimiento y si las campañas de Meta se conectan para medir resultados; además están los costos de las plataformas que se utilicen.</p>
+            <p>En Axioma/Dx el precio se define después de un <strong>diagnóstico</strong>, con el alcance cerrado por escrito antes de empezar. Puedes pedirlo en el <a href="https://www.axiomadx.com/#contacto">diagnóstico</a> o escribiendo a <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué información necesitan de mi empresa para crear el chatbot?</summary>
+          <div class="faq-body">
+            <p>Lo que tu equipo responde todos los días: <strong>qué vendes, precios o rangos, horarios, ubicación, políticas, preguntas frecuentes reales</strong> de tus prospectos y los criterios con los que calificas una oportunidad.</p>
+            <p>Con eso definimos qué responde el chatbot, qué datos captura y en qué momento pasa la conversación a una persona. Si esa información no está ordenada, ordenarla es parte del diagnóstico.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda la implementación?</summary>
+          <div class="faq-body">
+            <p>Depende del alcance: flujos de conversación, calificación, conexión al CRM y automatizaciones de seguimiento. El plazo se define en el diagnóstico junto con el alcance, antes de empezar.</p>
+            <p>Lo que más acelera el proceso es llegar con tu información comercial clara: <strong>oferta, precios, preguntas frecuentes</strong> y quién atiende el traspaso a humano.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Sirve para hoteles y reservaciones por WhatsApp?</summary>
+          <div class="faq-body">
+            <p>Sí, es uno de los casos que operamos: el chatbot atiende la consulta de hospedaje, captura <strong>fechas, huéspedes y datos de contacto</strong>, registra la oportunidad en el CRM y pasa la conversación al equipo del hotel para cerrar la reservación.</p>
+            <p>Es el mismo sistema con el que nuestros clientes hoteleros reciben oportunidades todos los días; en conjunto, nuestros clientes generan <strong>470 oportunidades nuevas al día (reportado en diciembre de 2026)</strong>.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Trabajan solo en Mérida o en todo México?</summary>
+          <div class="faq-body">
+            <p>Axioma/Dx tiene su base en <strong>Mérida, Yucatán</strong>, y trabaja con empresas en <strong>todo México</strong>. El diseño del chatbot, su conexión con WhatsApp y el CRM y la medición se realizan de forma remota, con el mismo proceso que operamos para hoteles y empresas de otros sectores.</p>
+          </div>
+        </details>
+        <details>
+          <summary>¿Cómo se mide si el chatbot funciona?</summary>
+          <div class="faq-body">
+            <p>Con números definidos en el CRM: <strong>conversaciones atendidas, oportunidades nuevas registradas</strong> (un prospecto calificado como oportunidad comercial, con etapa y responsable), conversión por etapa del embudo y traspasos a humano.</p>
+            <p>Como referencia de operaciones reales: nuestros clientes generan <strong>470 oportunidades nuevas al día (reportado en diciembre de 2026)</strong> y en Design Week 2026 captamos <strong>más de 3,000 registros de leads</strong> con sistemas automatizados. Son resultados de esas operaciones, no una garantía para otra empresa.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta-final">
+      <p class="kicker">Siguiente paso</p>
+      <h2>¿Cuántos prospectos de WhatsApp pierdes <span class="hl">fuera de horario?</span></h2>
+      <p>El diagnóstico revisa cómo llegan hoy tus conversaciones, qué debería responder y calificar tu chatbot, y qué alcance tendría implementarlo conectado a tu CRM, con precio cerrado antes de empezar. <strong>Sin cifras prometidas: con tu operación real.</strong></p>
+      <div class="cta-row">
+        <a class="btn" href="https://www.axiomadx.com/#contacto">Solicitar diagnóstico</a>
+        <span class="cta-note">o escríbenos a <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/martech/">Axioma<span>/Dx</span></a>
+        <p class="foot-desc">Consultoría Martech y automatización comercial en México. Integramos inteligencia artificial, CRM, WhatsApp y marketing digital para convertir oportunidades en ingresos medibles.</p>
+      </div>
+      <nav aria-label="Servicios Axioma/Dx">
+        <h3>Servicios</h3>
+        <ul>
+          <li><a href="/servicios/kommo/">Kommo + WhatsApp</a></li>
+          <li><a href="/servicios/chatbots-ia/" aria-current="page">Chatbots IA</a></li>
+          <li><a href="/servicios/tour-virtual/">Tour virtual</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Casos Axioma/Dx">
+        <h3>Casos</h3>
+        <ul>
+          <li><a href="/casos/hoteles/">Hoteles</a></li>
+          <li><a href="/casos/design-week/">Design Week</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Explora Axioma/Dx">
+        <h3>Explora</h3>
+        <ul>
+          <li><a href="/martech/">Inicio</a></li>
+          <li><a href="/martech/#quienes-somos">Quiénes somos</a></li>
+          <li><a href="/blog/reservaciones-hotel-whatsapp/">Blog</a></li>
+          <li><a href="https://www.axiomadx.com/#contacto">Diagnóstico</a></li>
+          <li><a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Axioma/Dx · Desde Mérida, Yucatán, para empresas en todo México.</span>
+      <a href="https://www.axiomadx.com/#contacto">Solicitar diagnóstico →</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var header=document.getElementById('site-header');
+  var toggle=header.querySelector('.nav-toggle');
+  toggle.addEventListener('click',function(){
+    var open=header.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+  });
+  var subs=header.querySelectorAll('.has-sub > button');
+  subs.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(window.innerWidth<=960)return;
+      var li=btn.parentElement, was=li.classList.contains('open');
+      header.querySelectorAll('.has-sub.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if(!was){li.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!header.contains(e.target)){
+      header.querySelectorAll('.has-sub.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('button').setAttribute('aria-expanded','false');
+      });
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded','false');
+      header.querySelectorAll('.has-sub.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('button').setAttribute('aria-expanded','false');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
