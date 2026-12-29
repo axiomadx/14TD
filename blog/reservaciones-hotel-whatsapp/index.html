@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a08">
+<link rel="canonical" href="https://www.axiomadx.com/blog/reservaciones-hotel-whatsapp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA4MTEwYiIvPgogIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI1MDYiIGhlaWdodD0iNTA2IiByeD0iMTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzZGZmN2EiIHN0cm9rZS1vcGFjaXR5PSIuMzUiIHN0cm9rZS13aWR0aD0iNiIvPgogIDx0ZXh0IHg9IjI1NiIgeT0iMjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIKICAgICAgICBmb250LWZhbWlseT0iQXJjaGl2bywgJ0FyaWFsIEJsYWNrJywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjE1IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iLTYiPjx0c3BhbiBmaWxsPSIjZWVmN2VmIj4vPC90c3Bhbj48dHNwYW4gZmlsbD0iIzNkZmY3YSI+RHg8L3RzcGFuPjwvdGV4dD4KPC9zdmc+Cg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFhElEQVR4nM2XTWxdRxXHf2fmfjzbz/ZzQtKkxs5LXceqSqq0Jk1rC1oExaGiCQFUFbGkNEiRQAgQOyK6qdgAXQA1CLGDDWkgSC00lbygThRIneAEWtdJbYemcRLi+CPPfvdrDotnO34xJpKpFf7SXdwz9875z5xz/mdGqMAATlVl6/Of2FM69s896UTUruqCypAKq4IoOERM7K0Lh+u6Wo6MfK/viIjogk/hIIbv4x48+5V7R/YffTE6N/kZLaeiqqCrc7ucB4gIkvM0vLfw6tbeJ75x6iO/PMdBjAB0nnmubfhLR16PRqeKYkWx8kG5rkamoplKWGwcbf/Nnk+9uf3n56VX1f9u95Y/zA1e7ZHAJCj+mjhfgJBo7PyaBzb86Qf9Y09J8eDH91x+6fTvtZw6jJg1db4Ap05ynrnrazv2mpn+i/u0nIJdZZ6tBlbQcspM/8V9JpuK2nVtIv5foQrZVNRuUPW5UwxU/RVjLiJYaxFZ29B4K3gnTVOS2TJeLsTPBUvGlnynirr/TS+WERARsiTlQxvW89COhzjz97NcHL6AQWCpL1XECrYhBCPgVsdiGQFrLXMTN3j6wNP8+IUfsuvRXcx9tZ5Nj91HkpUrDFIlm4q4cfIS1185j5ZTJFeZSiraVtkZp5X3BVum3JpvywioKhjo6urivcn3GRwYpO3gXjbt7iSmhEcOgyUjxpEx/dcLvPPM70iuzqJxhotSQDA1HrYuIJuJcFEGKLYuQEKPpTGrIiAiJElCbVM9u3Y9zMDAAOW4jJlTkrREpjETfe8QjU3R1HMPQXMDhZ1bKb74Sd5+6rdsfHYHudYCKEz2jTD15wus/2w7+Qc3I4Hl+ivD3HhzHFPnr0wgjiI6OrbRsrGFn7zxMwCMZ8ATLAGXe09z5eW3KHQ2c3/fl0nr5mh8YithSyPxezN0/OJzWAKuf+Fdhr54mLZfPUm+aTNTY2Nc+ulJTGCrkraqDI0xEDk6OzsxCCdOnLgZlgXG+YAgCCifv075wiRiLCbwyHWs49ofhzn/nVdJKVNz33ruP/oMflMds9NXGdp7iGS8hPimKg9u0YHKQHd3N5Nzk7z1j7cRBOdc9We3SIMIaOoI6nJc+tFJrh4+iychwd15xBlGvnWU0uAVvHW5SiIuXfTNOYU0zfDrQx7teoRTg3/jX1eu4Ht+1Q6kMzFxFJNrayLXWkBdRjYbk4yXKjvUFBJ8uAEVBWNAFH99zdL1rUBAhCiKaG3dwrZiO/1v9KNRhjUGdYqmSpbE3LV/B+29T7Lt0D5MrYdnaph6fYxoZJKslNDywmM07byH+No0pVPjIELr84/T8LEW0mtziDUrEDAGLads374dH5/jx4+DV4m/rQ/wvVqsH7Cx5wGKzz1OfssmPBsyeXKUsW/34eKMzd/cScuz3Qgel3tPM7TvZVyWEAT1dBz6PGGxsVKmS+R9sQoEwEFPz6dRgcHBM9ggQFNh6rVR3LUU5+KKGmZKNhnPC9E5XDnD31BLrq3A+K8HSGfLXH7pNNH707z79dcodG9BfEv+kbuZODSECe1iNKTw0eYTc0MTD5vAuixOTefOTmpqaznWf2wxw1wpxsVZpTHN/6kLUlwfVs4SqmTTMZo5BME2BIhnyGZiXJKBgq3zF4TIaeJMTce6vyzugKpifI/j/cfAKbl83cIANh9gzbzzqmYE6txiH/AK4XxJVOzqFNsQYBdt81K8ZI5qKValNp+vNKQsu2me1/XboVJielvbUizrBctqfo1hEElY40PHf4QIiCTGNobDd8q/bQyHTX1382HJeZDdPsYfGDJFch713c2H7/jFxOwXSdp6dx8Ii42jGjsfp4rg1uRxqho7Pyw2jrb17j6wXyT5/7iccgev5/8GoEfIr2hLSzkAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>Reservaciones perdidas en WhatsApp: cómo automatizarlas en tu hotel | Axioma/Dx</title>
+<meta name="description" content="Tu hotel pierde reservaciones cuando el mensaje de WhatsApp espera, cambia el turno o nadie da seguimiento a una cotización. Guía práctica paso a paso para automatizarlas: respuesta inmediata, preguntas de fechas y huéspedes, cotización, seguimiento automático, traspaso a recepción, conexión con CRM y medición de ROAS. Con datos reales de hoteles en México (dic. 2026).">
+<meta name="author" content="Axioma/Dx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Axioma/Dx">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Reservaciones perdidas en WhatsApp: cómo automatizarlas en tu hotel">
+<meta property="og:description" content="El mensaje espera, cambia el turno y la cotización queda sin seguimiento: ahí se pierde la reservación. Respuesta inmediata, cotización, seguimiento automático y traspaso a recepción, conectados a un CRM. Guía práctica con experiencia real en hoteles de México y ROAS medido (dic. 2026).">
+<meta property="og:url" content="https://www.axiomadx.com/blog/reservaciones-hotel-whatsapp">
+<meta property="og:image" content="https://www.axiomadx.com/assets/og-axioma-dx.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Axioma/Dx — Convertimos conversaciones en ingresos medibles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reservaciones perdidas en WhatsApp: cómo automatizarlas en tu hotel | Axioma/Dx">
+<meta name="twitter:description" content="La reservación se pierde esperando respuesta o seguimiento, no por precio. Guía práctica: respuesta inmediata, cotización, seguimiento, traspaso a recepción, CRM y medición. Datos reales de hoteles en México.">
+<meta name="twitter:image" content="https://www.axiomadx.com/assets/og-axioma-dx.png">
+<meta name="twitter:image:alt" content="Axioma/Dx — Convertimos conversaciones en ingresos medibles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.axiomadx.com/#organization",
+      "name": "Axioma/Dx",
+      "url": "https://www.axiomadx.com/",
+      "email": "contacto@axiomadx.com",
+      "description": "Consultoría Martech y automatización comercial en México. Integramos inteligencia artificial, CRM, WhatsApp y marketing digital para convertir oportunidades en ingresos medibles.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mérida",
+        "addressRegion": "Yucatán",
+        "addressCountry": "MX"
+      },
+      "areaServed": { "@type": "Country", "name": "México" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "ventas",
+        "email": "contacto@axiomadx.com",
+        "url": "https://www.axiomadx.com/#contacto",
+        "areaServed": "MX",
+        "availableLanguage": "es"
+      },
+      "knowsAbout": ["Kommo CRM", "WhatsApp Business", "WhatsApp API", "Automatización comercial", "Chatbots con I.A.", "Campañas en Meta", "Medición de ROAS", "Automatización de reservaciones hoteleras"]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.axiomadx.com/blog/reservaciones-hotel-whatsapp#article",
+      "headline": "Reservaciones perdidas en WhatsApp: cómo automatizarlas en tu hotel",
+      "description": "Tu hotel pierde reservaciones cuando el mensaje de WhatsApp espera, cambia el turno o nadie da seguimiento a una cotización. Guía práctica paso a paso para automatizarlas: respuesta inmediata, preguntas de fechas y huéspedes, cotización, seguimiento automático, traspaso a recepción, conexión con CRM y medición de ROAS.",
+      "inLanguage": "es-MX",
+      "mainEntityOfPage": "https://www.axiomadx.com/blog/reservaciones-hotel-whatsapp",
+      "author": { "@id": "https://www.axiomadx.com/#organization" },
+      "publisher": { "@id": "https://www.axiomadx.com/#organization" },
+      "about": ["Automatización de reservaciones hoteleras", "WhatsApp Business", "CRM para hoteles", "Chatbots para hoteles en México"],
+      "articleBody": "Un hotel pierde reservaciones en WhatsApp cuando el mensaje espera a que recepción se desocupe, cuando cambia el turno y se pierde el contexto, o cuando nadie da seguimiento a una cotización. Automatizar las reservaciones consiste en conectar el número de WhatsApp del hotel a un CRM, responder de inmediato con un flujo que pregunta fechas y huéspedes, cotizar con tarifas claras, dar seguimiento automático a quien no reserva, pasar la conversación a recepción cuando hace falta y medir cada reservación contra la inversión en pauta. En diciembre de 2026, los hoteles que operamos con este sistema reportaron ROAS de 12.17x (Hotel Principal), 7.49x (Hotel Roble) y 5.19x (Hotel Block)."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Axioma/Dx", "item": "https://www.axiomadx.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.axiomadx.com/blog" },
+        { "@type": "ListItem", "position": 3, "name": "Reservaciones perdidas en WhatsApp: cómo automatizarlas en tu hotel", "item": "https://www.axiomadx.com/blog/reservaciones-hotel-whatsapp" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es-MX",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Se puede automatizar WhatsApp con la app normal de WhatsApp Business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "La app de WhatsApp Business permite respuestas rápidas y un mensaje de bienvenida o ausencia, pero no un flujo completo conectado a un CRM ni varios agentes atendiendo el mismo número con historial compartido. Para automatizar reservaciones en serio se usa la WhatsApp Business Platform (API) conectada a un CRM como Kommo, donde cada conversación queda registrada como una oportunidad con etapa, responsable y seguimiento." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El chatbot reemplaza a recepción?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. El flujo automatizado resuelve lo repetitivo: responder al instante, preguntar fechas y huéspedes, cotizar y dar seguimiento. Cuando la conversación necesita criterio humano (una petición especial, un grupo, una queja o el cierre de la reserva), pasa a recepción con todo el contexto ya capturado en el CRM. La automatización quita trabajo repetido; recepción conserva el trato." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué datos debe pedir el flujo antes de cotizar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Como mínimo: fecha de entrada, fecha de salida (o número de noches), número de adultos y de menores con edades, y tipo de habitación si el hotel maneja varias. Con eso la cotización es precisa y recepción no tiene que volver a preguntar lo mismo. Pedir más datos antes de cotizar suele frenar la conversación; el nombre y los datos de pago se piden al confirmar." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se da seguimiento a quien cotizó y no reservó?",
+          "acceptedAnswer": { "@type": "Answer", "text": "El CRM detecta que la oportunidad quedó en etapa de cotización sin respuesta y dispara mensajes de seguimiento programados dentro de la ventana de conversación permitida por WhatsApp; fuera de esa ventana se usan plantillas aprobadas por Meta. El seguimiento retoma la cotización concreta (fechas y habitación), no un saludo genérico, y se detiene en cuanto la persona responde o reserva." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se mide si la automatización está funcionando?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Con el embudo completo en el CRM: conversaciones recibidas, cotizaciones enviadas, reservaciones confirmadas e ingresos atribuidos, comparados contra la inversión en pauta. Esa relación es el ROAS. En diciembre de 2026 los hoteles que operamos con este sistema reportaron ROAS de 12.17x (Hotel Principal), 7.49x (Hotel Roble) y 5.19x (Hotel Block), calculado como ingresos atribuidos entre inversión en pauta." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesito cambiar el número de WhatsApp del hotel?",
+          "acceptedAnswer": { "@type": "Answer", "text": "En la mayoría de los casos el número actual del hotel puede migrarse a la WhatsApp Business Platform (API) para conectarlo al CRM, conservando el número que los huéspedes ya conocen. La migración debe planearse porque, una vez en la API, ese número deja de funcionar en la app móvil de WhatsApp Business y la atención pasa al CRM." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#060a08; --panel:#0d1710; --panel2:#0a120d; --ink:#eef7ef; --muted:#a7bca9;
+  --faint:#728775; --green:#3dff7a; --lime:#c6ff6b; --amber:#ffc857;
+  --line:rgba(61,255,122,.16); --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green);color:#04140a}
+a{color:var(--green)}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--lime));width:0;z-index:60}
+header{position:sticky;top:0;z-index:50;background:rgba(6,10,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-weight:900;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:8px 0}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a,.nav-links button{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600;padding:10px 11px;border-radius:10px;background:none;border:0;font-family:inherit;cursor:pointer;white-space:nowrap}
+.nav-links a:hover,.nav-links button:hover{color:var(--ink)}
+.nav-links a[aria-current="page"]{color:var(--green)}
+.nav-links a.cta{background:var(--green);color:#04140a;margin-left:6px}
+.nav-links a.cta:hover{background:var(--lime);color:#04140a}
+.has-sub{position:relative}
+.has-sub>button::after{content:"▾";margin-left:5px;color:var(--green);font-size:.8em}
+.sub{position:absolute;top:calc(100% + 8px);left:0;min-width:238px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 22px 44px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility .16s}
+.has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{opacity:1;visibility:visible;transform:none}
+.sub a{display:block;padding:10px 12px;border-radius:9px}
+.sub a:hover{background:rgba(61,255,122,.09);color:var(--green)}
+.sub a small{display:block;font-weight:500;font-size:.8rem;color:var(--faint);margin-top:1px}
+.menu-btn{display:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+@media(max-width:820px){
+  .menu-btn{display:block}
+  .nav{flex-wrap:wrap}
+  .nav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:8px 0 14px;border-top:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a,.nav-links button{text-align:left;padding:12px}
+  .nav-links a.cta{margin:8px 0 0;text-align:center}
+  .sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;background:transparent;padding:0 0 4px 16px;min-width:0}
+  .has-sub>button::after{display:none}
+}
+.crumb{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--faint);padding:34px 0 14px}
+.crumb a{color:var(--muted);text-decoration:none;padding:6px 0}
+.crumb a:hover{color:var(--green)}
+h1{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.08;font-weight:900;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--green)}
+.lede{font-size:1.16rem;color:var(--muted);margin-top:18px;max-width:46em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--faint)}
+.meta b{color:var(--muted);font-weight:600}
+.takeaways{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin:34px 0 8px}
+.takeaways h2{font-size:.95rem;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--lime);letter-spacing:.04em;margin-bottom:12px}
+.takeaways ul{list-style:none}
+.takeaways li{padding:7px 0 7px 28px;position:relative;color:var(--muted)}
+.takeaways li::before{content:"▸";position:absolute;left:4px;color:var(--green);font-weight:700}
+.takeaways li b{color:var(--ink)}
+.toc{margin:30px 0 6px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 26px;background:var(--panel2)}
+.toc h2{font-size:.95rem;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--lime);letter-spacing:.04em;margin-bottom:10px}
+.toc ol{margin-left:20px;color:var(--faint)}
+.toc li{padding:2px 0}
+.toc a{color:var(--muted);text-decoration:none;font-weight:500;display:inline-block;padding:6px 0}
+.toc a:hover,.toc a.active{color:var(--green)}
+section{padding:34px 0 6px;scroll-margin-top:84px}
+h2.sec{font-size:clamp(1.45rem,3.6vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px}
+h2.sec .num{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:.62em;font-weight:600;display:block;margin-bottom:6px;letter-spacing:.05em}
+h3{font-size:1.12rem;font-weight:700;margin:26px 0 8px}
+p{color:var(--muted);margin-bottom:14px;max-width:47em}
+p b,li b{color:var(--ink)}
+ul.body,ol.body{margin:0 0 16px 22px;color:var(--muted);max-width:47em}
+ul.body li,ol.body li{padding:4px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:20px 0}
+.step-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.step-n{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:rgba(61,255,122,.12);border:1px solid var(--line);color:var(--green);font-family:"IBM Plex Mono",monospace;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.step h3{margin:6px 0 0;font-size:1.22rem}
+.step p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--lime);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:12px;letter-spacing:.04em}
+.chat{background:#07100a;border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;max-width:540px}
+.chat .who{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--faint);margin-bottom:12px;letter-spacing:.04em}
+.bubble{max-width:86%;padding:10px 14px;border-radius:14px;font-size:.94rem;line-height:1.5;margin-bottom:10px;clear:both}
+.bubble.in{background:#16241a;color:var(--ink);border-bottom-left-radius:4px;float:left}
+.bubble.out{background:#0e3d1e;color:#dff5e2;border-bottom-right-radius:4px;float:right}
+.chat::after{content:"";display:block;clear:both}
+.chat .note{font-size:.82rem;color:var(--faint);margin-top:6px;clear:both}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:22px 0}
+.flow .f{flex:1 1 100px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:center}
+.flow .f b{display:block;font-size:.92rem;line-height:1.3}
+.flow .f span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--green)}
+.flow .arr{align-self:center;color:var(--green);font-weight:700}
+@media(max-width:640px){.flow .arr{display:none}.flow .f{flex:1 1 42%}}
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--lime);letter-spacing:.04em;background:var(--panel2)}
+td{color:var(--muted)}
+td.roas{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--green);font-size:1.15rem;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.fine{font-size:.86rem;color:var(--faint)}
+.errors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:680px){.errors{grid-template-columns:1fr}}
+.err{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.err h3{margin:0 0 8px;font-size:1.02rem;color:var(--amber)}
+.err p{font-size:.95rem;margin:0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 22px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;padding:16px 34px 16px 0;list-style:none;position:relative;min-height:36px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:2px;top:12px;color:var(--green);font-size:1.4rem;font-weight:600}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:16px}
+.cta-box{background:linear-gradient(160deg,#0d2113,#0a120d);border:1px solid rgba(61,255,122,.35);border-radius:24px;padding:38px 34px;margin:44px 0;text-align:center}
+.cta-box h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.cta-box p{margin:14px auto 24px;max-width:36em}
+.btn{display:inline-block;background:var(--green);color:#04140a;font-weight:800;text-decoration:none;padding:15px 30px;border-radius:14px;font-size:1.02rem}
+.btn:hover{background:var(--lime)}
+.cta-mail{display:inline-block;margin-top:10px;padding:8px 6px;font-family:"IBM Plex Mono",monospace;font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:28px 34px;color:var(--faint);font-size:.9rem}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.foot{grid-template-columns:1fr}}
+.foot h3{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--lime);letter-spacing:.05em;margin:0 0 10px}
+.foot ul{list-style:none}
+.foot a{color:var(--muted);text-decoration:none;display:inline-block;padding:6px 0}
+.foot a:hover{color:var(--green)}
+.foot a[aria-current="page"]{color:var(--green)}
+.foot .brand{font-weight:900;color:var(--ink);font-size:1.1rem}
+.foot .brand span{color:var(--green)}
+.foot-base{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--faint);font-size:.85rem;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:560px){.nav{padding:10px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/martech/">Axioma<span>/Dx</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menú</button>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="/martech/">Inicio</a>
+      <div class="has-sub">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Servicios</button>
+        <div class="sub">
+          <a href="/servicios/kommo/">Kommo + WhatsApp<small>CRM y WhatsApp API para vender sin perder leads</small></a>
+          <a href="/servicios/chatbots-ia/">Chatbots IA<small>Atención y seguimiento automatizados</small></a>
+          <a href="/servicios/tour-virtual/">Tour virtual<small>Recorridos Matterport para vender espacios</small></a>
+        </div>
+      </div>
+      <div class="has-sub">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Casos</button>
+        <div class="sub">
+          <a href="/casos/hoteles/">Hoteles<small>Reservaciones por WhatsApp con ROAS medido</small></a>
+          <a href="/casos/design-week/">Design Week<small>Más de 3,000 leads en el festival 2026</small></a>
+        </div>
+      </div>
+      <a href="/blog/reservaciones-hotel-whatsapp/" aria-current="page">Blog</a>
+      <a class="cta" href="/diagnostico/">Diagnóstico</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="/martech/">Axioma/Dx</a> / <a href="/blog/reservaciones-hotel-whatsapp/">Blog</a> / Reservaciones por WhatsApp</p>
+  <h1>Tu hotel no pierde reservaciones por precio. Las pierde en <em>WhatsApp</em>, esperando respuesta.</h1>
+  <p class="lede">El mensaje llega cuando recepción está atendiendo huéspedes presenciales y espera. Cambia el turno y el contexto se pierde. Alguien cotiza, no contesta, y nadie retoma la conversación porque no quedó registro de que existió. Ahí se va la reservación, no en la tarifa. Esta guía explica, paso a paso y con la experiencia de operar este sistema en hoteles de México, cómo automatizar ese chat para que ninguna conversación dependa de que alguien la vea a tiempo: respuesta inmediata, cotización ordenada, seguimiento automático y medición de cada reservación.</p>
+  <div class="meta">
+    <span>Por <b>Axioma/Dx</b></span>
+    <span>Consultoría Martech · Mérida, Yucatán</span>
+    <span>Datos: <b>diciembre 2026</b></span>
+    <span>Lectura: <b>~8 min</b></span>
+  </div>
+
+  <div class="takeaways">
+    <h2>EN RESUMEN</h2>
+    <ul>
+      <li>La reservación se pierde por <b>tiempo de respuesta y falta de seguimiento</b>, no por precio: el mensaje espera, cambia el turno o la cotización queda sin retomar.</li>
+      <li>Automatizar no es poner un robot a vender: es <b>responder al instante, preguntar lo necesario y no perder ninguna conversación</b>.</li>
+      <li>El flujo completo tiene siete piezas: respuesta inmediata, fechas y huéspedes, cotización, seguimiento, traspaso a recepción, CRM y medición.</li>
+      <li>Sin CRM no hay automatización que valga: <b>cada chat debe ser una oportunidad con etapa, responsable y seguimiento</b>.</li>
+      <li>Con este sistema, los hoteles que operamos reportaron en diciembre de 2026 un ROAS de <b>12.17x, 7.49x y 5.19x</b> según el hotel.</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Contenido del artículo">
+    <h2>CONTENIDO</h2>
+    <ol>
+      <li><a href="#por-que">Por qué WhatsApp, y por qué se pierden reservaciones ahí</a></li>
+      <li><a href="#antes">Antes de empezar: lo que necesitas</a></li>
+      <li><a href="#paso-a-paso">El flujo paso a paso</a></li>
+      <li><a href="#flujo">El flujo completo, de un vistazo</a></li>
+      <li><a href="#datos">Datos propios: ROAS de diciembre 2026</a></li>
+      <li><a href="#errores">Errores comunes que vemos en hoteles</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+    </ol>
+  </nav>
+
+  <section id="por-que">
+    <h2 class="sec"><span class="num">01</span>Por qué WhatsApp, y por qué se pierden reservaciones ahí</h2>
+    <p>Para un hotel en México, WhatsApp es donde el huésped ya está: pregunta por precio, disponibilidad y ubicación en el mismo chat donde habla con su familia. Las campañas en Meta (Facebook e Instagram) alimentan ese canal de forma natural, porque el anuncio puede abrir directamente la conversación.</p>
+    <p>El problema aparece en la operación. El número del hotel suele vivir en un celular en recepción, atendido por quien esté en turno. Cuando la recepción está ocupada con huéspedes presenciales, el mensaje espera. Cuando cambia el turno, el contexto se pierde. Cuando alguien cotiza y no contesta, nadie le da seguimiento porque no hay registro de que esa conversación existió. La reservación no se pierde por precio: se pierde por <b>tiempo de respuesta y falta de seguimiento</b>.</p>
+    <p>Automatizar las reservaciones por WhatsApp ataca exactamente eso. No se trata de sustituir el trato humano, sino de que ninguna conversación dependa de la memoria o la disponibilidad momentánea de una persona.</p>
+  </section>
+
+  <section id="antes">
+    <h2 class="sec"><span class="num">02</span>Antes de empezar: lo que necesitas</h2>
+    <p>El flujo se construye sobre tres piezas. Si falta una, la automatización queda coja:</p>
+    <ul class="body">
+      <li><b>WhatsApp Business Platform (API).</b> La app de WhatsApp Business sirve para respuestas rápidas y un mensaje de bienvenida, pero no permite varios agentes con historial compartido ni conexión real con un CRM. La API es la vía oficial para conectar el número del hotel a un sistema; en la mayoría de los casos el número actual puede migrarse, conservando el que los huéspedes ya conocen.</li>
+      <li><b>Un CRM conectado.</b> En nuestro caso trabajamos con <a href="/servicios/kommo/">Kommo CRM conectado a WhatsApp</a>, donde WhatsApp, Facebook e Instagram entran de forma nativa y cada conversación se convierte en una oportunidad dentro de un embudo de reservaciones. El CRM es el que dispara el seguimiento, asigna responsables y guarda el historial.</li>
+      <li><b>Información comercial clara y actualizada.</b> Tarifas por tipo de habitación y temporada, políticas de cancelación, horarios de entrada y salida, formas de pago y qué incluye la tarifa. El flujo solo puede cotizar bien si estos datos están definidos antes; automatizar información confusa solo produce respuestas confusas más rápido.</li>
+    </ul>
+    <p>Con eso listo, el flujo se arma en siete pasos.</p>
+  </section>
+
+  <section id="paso-a-paso">
+    <h2 class="sec"><span class="num">03</span>El flujo paso a paso</h2>
+    <p>Este es el orden en el que implementamos el sistema en hoteles. Cada paso resuelve un punto donde hoy se pierden reservaciones.</p>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">1</div><h3>Respuesta inmediata, a cualquier hora</h3></div>
+      <span class="tag">EL PRIMER MENSAJE NO ESPERA</span>
+      <p>En cuanto entra un mensaje, el flujo responde en segundos con un saludo breve y la primera pregunta útil. No un menú largo ni un «en breve te atendemos»: la conversación arranca. Esto importa porque quien pregunta por una habitación suele estar comparando opciones en ese momento; el hotel que responde primero entra a la comparación, el que responde horas después ya compite contra una decisión tomada.</p>
+      <div class="chat" aria-label="Ejemplo de conversación automatizada">
+        <p class="who">EJEMPLO · CONVERSACIÓN DE WHATSAPP</p>
+        <div class="bubble in">Hola, ¿tienen disponibilidad para este fin de semana?</div>
+        <div class="bubble out">¡Hola! Claro que sí. Para cotizarte de inmediato, ¿qué fechas necesitas y para cuántas personas sería?</div>
+        <p class="note">Saludo corto + la pregunta que mueve la conversación. Sin menús de opciones que nadie lee.</p>
+      </div>
+      <p>El tono debe sonar a hotel, no a robot: mensajes cortos, una pregunta por mensaje y el nombre del hotel presente. La automatización se nota en la velocidad, no en el lenguaje.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">2</div><h3>Preguntas de fechas y huéspedes</h3></div>
+      <span class="tag">SOLO LO NECESARIO PARA COTIZAR</span>
+      <p>El flujo captura los datos mínimos para cotizar con precisión, en orden natural de conversación:</p>
+      <ol class="body">
+        <li><b>Fecha de entrada y de salida</b> (o número de noches, si la persona lo expresa así).</li>
+        <li><b>Número de adultos y de menores</b>, con edades de los menores, porque la tarifa y la habitación adecuada dependen de eso.</li>
+        <li><b>Tipo de habitación</b> o preferencia, si el hotel maneja varias categorías.</li>
+      </ol>
+      <p>La regla práctica: <b>antes de cotizar, solo se pregunta lo que cambia el precio o la disponibilidad</b>. Pedir nombre completo, correo y ciudad antes de dar un precio frena la conversación; esos datos se piden al confirmar la reserva, cuando la persona ya decidió. Cada dato capturado se guarda en la ficha de la oportunidad en el CRM, para que recepción nunca vuelva a preguntar lo mismo.</p>
+      <p>Detalle que parece menor y no lo es: el flujo debe entender las fechas como la gente las escribe («del 12 al 14», «este viernes», «3 noches desde mañana») y confirmarlas de vuelta en texto claro. Una fecha mal interpretada produce una cotización equivocada y un huésped molesto.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">3</div><h3>Cotización clara y completa</h3></div>
+      <span class="tag">PRECIO TOTAL, SIN SORPRESAS</span>
+      <p>Con fechas y huéspedes, el flujo presenta la cotización en un solo mensaje ordenado: tipo de habitación, fechas, número de noches, <b>precio total</b> (no solo por noche), qué incluye la tarifa, impuestos si aplican aparte, política de cancelación y cómo se confirma. Si hay más de una opción de habitación, se presentan como alternativas comparables, no como una lista interminable.</p>
+      <div class="chat" aria-label="Ejemplo de cotización por WhatsApp">
+        <p class="who">EJEMPLO · COTIZACIÓN</p>
+        <div class="bubble in">Del viernes al domingo, 2 adultos y un niño de 7 años.</div>
+        <div class="bubble out">Perfecto. Habitación doble, 2 noches (viernes a domingo), 2 adultos y 1 menor: total $X,XXX MXN con impuestos incluidos. Incluye estacionamiento y wifi. Cancelación sin costo hasta 48 horas antes. ¿Te aparto la habitación?</div>
+        <p class="note">El monto es ilustrativo: cada hotel cotiza con sus tarifas reales y vigentes.</p>
+      </div>
+      <p>La cotización termina siempre con una pregunta de cierre simple («¿te aparto la habitación?») en lugar de dejar la conversación abierta. Y queda registrada en el CRM en la etapa de cotización, que es lo que permite el siguiente paso.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">4</div><h3>Seguimiento automático a quien no reserva</h3></div>
+      <span class="tag">DONDE SE RECUPERAN RESERVACIONES</span>
+      <p>La mayoría de las cotizaciones no se cierran en el primer mensaje: la persona compara, consulta con su pareja o simplemente se distrae. Sin sistema, esa conversación muere ahí. Con el CRM, la oportunidad queda en etapa de cotización y el seguimiento se dispara solo:</p>
+      <ul class="body">
+        <li>Un primer recordatorio amable que <b>retoma la cotización concreta</b> — fechas, habitación y total —, no un «hola, ¿sigues ahí?» genérico.</li>
+        <li>Mensajes posteriores espaciados, dentro de la ventana de conversación que permite WhatsApp; fuera de ella, con <b>plantillas aprobadas por Meta</b>, que es la vía oficial para retomar contacto.</li>
+        <li>El seguimiento <b>se detiene en cuanto la persona responde, reserva o pide no recibir más mensajes</b>. Automatizar no es insistir sin límite.</li>
+      </ul>
+      <p>Este es, en nuestra experiencia, el paso que más reservaciones recupera, porque actúa sobre gente que ya mostró intención y ya recibió precio. Es también el paso imposible de sostener a mano: nadie en recepción puede recordar cada cotización abierta de los últimos días.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">5</div><h3>Traspaso a recepción, con contexto</h3></div>
+      <span class="tag">EL HUMANO ENTRA CUANDO APORTA</span>
+      <p>La automatización se detiene y pasa la conversación a una persona cuando aparece algo que requiere criterio: una petición especial, un grupo o evento, una queja, una negociación, o el momento de confirmar y cobrar la reserva si el hotel prefiere cerrarla en persona.</p>
+      <p>El traspaso bien hecho tiene tres características: recepción recibe la conversación <b>con todo el contexto ya capturado</b> (fechas, huéspedes, cotización enviada), la oportunidad queda <b>asignada a un responsable</b> en el CRM para que nadie la deje sin atender, y el huésped no percibe una ruptura: sigue en el mismo chat, con alguien que ya sabe de qué estaban hablando.</p>
+      <p>Definir estos disparadores de traspaso antes de lanzar el flujo es tan importante como el flujo mismo. Un <a href="/servicios/chatbots-ia/">chatbot con IA</a> que intenta resolverlo todo termina frustrando; uno que sabe cuándo callarse y pasar la conversación genera confianza.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">6</div><h3>Conexión con el CRM: cada chat es una oportunidad</h3></div>
+      <span class="tag">EL SISTEMA DETRÁS DEL CHAT</span>
+      <p>Todo lo anterior funciona porque detrás del chat hay un CRM. En Kommo, cada conversación de WhatsApp entra como una oportunidad en un embudo de reservaciones con etapas claras — por ejemplo: nuevo mensaje, cotizando, cotización enviada, en seguimiento, reservación confirmada, no reservó — y con responsable asignado.</p>
+      <p>Eso cambia la operación diaria: la gerencia puede ver cuántas conversaciones entraron, en qué etapa está cada una y cuáles llevan demasiado tiempo sin respuesta. El historial queda guardado aunque cambie el personal de recepción, y los datos del huésped (fechas, preferencias, visitas anteriores) quedan en su ficha para la siguiente vez.</p>
+      <p>También es lo que permite conectar la pauta con las ventas: si la conversación nació de un anuncio de Meta, el CRM conserva ese origen, y la reservación final puede atribuirse a la campaña que la generó. Sin esa conexión, la publicidad se mide en clics; con ella, se mide en reservaciones.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><div class="step-n">7</div><h3>Medición: del chat al ingreso</h3></div>
+      <span class="tag">LO QUE NO SE MIDE, SE ADIVINA</span>
+      <p>Con el embudo en el CRM, la medición deja de ser una impresión y se vuelve una cadena de números: conversaciones recibidas, cotizaciones enviadas, reservaciones confirmadas e ingresos atribuidos, por canal y por campaña. La relación entre ingresos atribuidos e inversión en pauta es el <b>ROAS</b> (retorno de la inversión publicitaria), la cifra que le dice al hotel si su pauta está produciendo reservaciones o solo conversaciones.</p>
+      <p>Medir también sirve para mejorar el flujo: si muchas conversaciones se caen justo después de la cotización, el problema puede ser precio, claridad del mensaje o falta de seguimiento; si se caen antes, puede ser el tiempo de respuesta o las preguntas previas. Cada etapa del embudo señala dónde trabajar.</p>
+    </div>
+  </section>
+
+  <section id="flujo">
+    <h2 class="sec"><span class="num">04</span>El flujo completo, de un vistazo</h2>
+    <p>Así se ve el recorrido de una reservación automatizada, del primer mensaje al ingreso medido:</p>
+    <div class="flow" aria-label="Flujo de reservación automatizada">
+      <div class="f"><span>PASO 1</span><b>Respuesta inmediata</b></div><div class="arr">→</div>
+      <div class="f"><span>PASO 2</span><b>Fechas y huéspedes</b></div><div class="arr">→</div>
+      <div class="f"><span>PASO 3</span><b>Cotización</b></div><div class="arr">→</div>
+      <div class="f"><span>PASO 4</span><b>Seguimiento automático</b></div><div class="arr">→</div>
+      <div class="f"><span>PASO 5</span><b>Traspaso a recepción</b></div><div class="arr">→</div>
+      <div class="f"><span>PASO 6–7</span><b>CRM y medición</b></div>
+    </div>
+    <p>Ninguna pieza por sí sola hace el trabajo. La respuesta inmediata sin seguimiento pierde al que cotiza y se va; el seguimiento sin CRM no sabe a quién perseguir; y todo sin medición es actividad, no resultado.</p>
+  </section>
+
+  <section id="datos">
+    <h2 class="sec"><span class="num">05</span>Datos propios: ROAS de diciembre 2026</h2>
+    <p>Este no es un flujo teórico: es el sistema que operamos para hoteles en México —documentado en nuestro <a href="/casos/hoteles/">caso de hotelería</a>—, conectando campañas de Meta con WhatsApp y Kommo CRM. Estos fueron los resultados reportados en diciembre de 2026:</p>
+    <table>
+      <thead><tr><th>HOTEL</th><th>ROAS · DIC. 2026</th><th>QUÉ SIGNIFICA</th></tr></thead>
+      <tbody>
+        <tr><td><b>Hotel Principal</b></td><td class="roas">12.17x</td><td>Por cada peso de pauta, $12.17 de ingresos atribuidos.</td></tr>
+        <tr><td><b>Hotel Roble</b></td><td class="roas">7.49x</td><td>Por cada peso de pauta, $7.49 de ingresos atribuidos.</td></tr>
+        <tr><td><b>Hotel Block</b></td><td class="roas">5.19x</td><td>Por cada peso de pauta, $5.19 de ingresos atribuidos.</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">ROAS calculado como ingresos atribuidos entre inversión en pauta, con las reservaciones registradas en el CRM. Cifras de diciembre de 2026; los resultados varían por hotel, temporada, tarifas y presupuesto, y ningún sistema serio puede garantizar una cifra idéntica para otro hotel.</p>
+    <p>Lo que estos números demuestran no es que la pauta «funcione sola», sino que cuando la conversación que genera el anuncio se atiende al instante, se cotiza bien y se le da seguimiento hasta cerrar, la inversión en publicidad se convierte en reservaciones medibles en lugar de mensajes perdidos en un celular.</p>
+  </section>
+
+  <section id="errores">
+    <h2 class="sec"><span class="num">06</span>Errores comunes que vemos en hoteles</h2>
+    <div class="errors">
+      <div class="err"><h3>Automatizar sin CRM</h3><p>Un chatbot suelto responde, pero no registra etapas, responsables ni seguimiento. Al mes nadie sabe cuántas conversaciones se convirtieron en reservaciones ni cuáles quedaron abiertas.</p></div>
+      <div class="err"><h3>Menús largos en vez de conversación</h3><p>«Escribe 1 para reservaciones, 2 para eventos…» traslada el trabajo al huésped. Funciona mejor saludar y preguntar directamente fechas y personas.</p></div>
+      <div class="err"><h3>Pedir todos los datos antes del precio</h3><p>Nombre, correo, ciudad y teléfono antes de cotizar espantan. Antes del precio solo va lo que cambia el precio; el resto, al confirmar.</p></div>
+      <div class="err"><h3>Cotizar sin precio total</h3><p>Dar solo la tarifa por noche, sin impuestos ni total de la estancia, genera desconfianza y preguntas extra. La cotización completa cierra más rápido.</p></div>
+      <div class="err"><h3>Sin seguimiento (o seguimiento genérico)</h3><p>No retomar la cotización es dejar reservaciones sobre la mesa; retomar con un «hola» vacío tampoco funciona. El seguimiento debe recordar fechas, habitación y total.</p></div>
+      <div class="err"><h3>Que el bot nunca pase a un humano</h3><p>Grupos, peticiones especiales y quejas necesitan criterio. Sin disparadores de traspaso claros, la automatización frustra justo a los huéspedes más valiosos.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec"><span class="num">07</span>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Se puede automatizar WhatsApp con la app normal de WhatsApp Business?</summary>
+      <p>La app de WhatsApp Business permite respuestas rápidas y un mensaje de bienvenida o ausencia, pero no un flujo completo conectado a un CRM ni varios agentes atendiendo el mismo número con historial compartido. Para automatizar reservaciones en serio se usa la WhatsApp Business Platform (API) conectada a un CRM como Kommo, donde cada conversación queda registrada como una oportunidad con etapa, responsable y seguimiento.</p>
+    </details>
+    <details>
+      <summary>¿El chatbot reemplaza a recepción?</summary>
+      <p>No. El flujo automatizado resuelve lo repetitivo: responder al instante, preguntar fechas y huéspedes, cotizar y dar seguimiento. Cuando la conversación necesita criterio humano (una petición especial, un grupo, una queja o el cierre de la reserva), pasa a recepción con todo el contexto ya capturado en el CRM. La automatización quita trabajo repetido; recepción conserva el trato.</p>
+    </details>
+    <details>
+      <summary>¿Qué datos debe pedir el flujo antes de cotizar?</summary>
+      <p>Como mínimo: fecha de entrada, fecha de salida (o número de noches), número de adultos y de menores con edades, y tipo de habitación si el hotel maneja varias. Con eso la cotización es precisa y recepción no tiene que volver a preguntar lo mismo. Pedir más datos antes de cotizar suele frenar la conversación; el nombre y los datos de pago se piden al confirmar.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se da seguimiento a quien cotizó y no reservó?</summary>
+      <p>El CRM detecta que la oportunidad quedó en etapa de cotización sin respuesta y dispara mensajes de seguimiento programados dentro de la ventana de conversación permitida por WhatsApp; fuera de esa ventana se usan plantillas aprobadas por Meta. El seguimiento retoma la cotización concreta (fechas y habitación), no un saludo genérico, y se detiene en cuanto la persona responde o reserva.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se mide si la automatización está funcionando?</summary>
+      <p>Con el embudo completo en el CRM: conversaciones recibidas, cotizaciones enviadas, reservaciones confirmadas e ingresos atribuidos, comparados contra la inversión en pauta. Esa relación es el ROAS. En diciembre de 2026 los hoteles que operamos con este sistema reportaron ROAS de 12.17x (Hotel Principal), 7.49x (Hotel Roble) y 5.19x (Hotel Block), calculado como ingresos atribuidos entre inversión en pauta.</p>
+    </details>
+    <details>
+      <summary>¿Necesito cambiar el número de WhatsApp del hotel?</summary>
+      <p>En la mayoría de los casos el número actual del hotel puede migrarse a la WhatsApp Business Platform (API) para conectarlo al CRM, conservando el número que los huéspedes ya conocen. La migración debe planearse porque, una vez en la API, ese número deja de funcionar en la app móvil de WhatsApp Business y la atención pasa al CRM.</p>
+    </details>
+  </section>
+
+  <div class="cta-box">
+    <h2>¿Tu hotel pierde reservaciones en WhatsApp?</h2>
+    <p>En Axioma/Dx conectamos WhatsApp, CRM e inteligencia artificial para que ninguna conversación de tu hotel quede sin respuesta, sin seguimiento o sin medir. Empieza con un diagnóstico de tu operación actual.</p>
+    <a class="btn" href="/diagnostico/">Pedir un diagnóstico</a>
+    <br><a class="cta-mail" href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/martech/" style="text-decoration:none">Axioma<span>/Dx</span></a>
+        <p style="margin-top:10px">Consultoría Martech y automatización comercial en México. Integramos inteligencia artificial, CRM, WhatsApp y marketing digital para convertir oportunidades en ingresos medibles.</p>
+        <p>Mérida, Yucatán · <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a></p>
+      </div>
+      <nav aria-label="Servicios">
+        <h3>SERVICIOS</h3>
+        <ul>
+          <li><a href="/servicios/kommo/">Kommo + WhatsApp</a></li>
+          <li><a href="/servicios/chatbots-ia/">Chatbots IA</a></li>
+          <li><a href="/servicios/tour-virtual/">Tour virtual</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Casos">
+        <h3>CASOS</h3>
+        <ul>
+          <li><a href="/casos/hoteles/">Hoteles</a></li>
+          <li><a href="/casos/design-week/">Design Week</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Axioma/Dx">
+        <h3>AXIOMA/DX</h3>
+        <ul>
+          <li><a href="/martech/">Inicio</a></li>
+          <li><a href="/blog/reservaciones-hotel-whatsapp/" aria-current="page">Blog</a></li>
+          <li><a href="/diagnostico/">Diagnóstico</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Axioma/Dx</span>
+      <span>Convertimos conversaciones en ingresos medibles.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');
+  var navLinks=document.getElementById('navLinks');
+  if(menuBtn&&navLinks){
+    menuBtn.addEventListener('click',function(){
+      var open=navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded',open?'true':'false');
+      menuBtn.textContent=open?'Cerrar':'Menú';
+    });
+  }
+  document.querySelectorAll('.has-sub > button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var parent=btn.parentElement;
+      var willOpen=!parent.classList.contains('open');
+      document.querySelectorAll('.has-sub.open').forEach(function(el){
+        el.classList.remove('open');
+        el.querySelector('button').setAttribute('aria-expanded','false');
+      });
+      if(willOpen){parent.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.has-sub')){
+      document.querySelectorAll('.has-sub.open').forEach(function(el){
+        el.classList.remove('open');
+        el.querySelector('button').setAttribute('aria-expanded','false');
+      });
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.has-sub.open').forEach(function(el){el.classList.remove('open');});
+      if(navLinks&&navLinks.classList.contains('open')){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menú';}
+    }
+  });
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+  var links=document.querySelectorAll('.toc a');
+  var map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.classList.remove('active');});
+          var a=map[e.target.id];
+          if(a)a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)obs.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>

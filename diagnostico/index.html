@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a08">
+<link rel="icon" href="data:,">
+<title>¿Se te fugan clientes? Diagnóstico de fugas comerciales — Axioma/Dx</title>
+<meta name="description" content="¿Mensajes sin respuesta, cotizaciones sin seguimiento, pauta que no sabes si vende? Pide tu diagnóstico de fugas comerciales gratuito: revisamos tu captación, tus conversaciones y tu medición. Implementación Kommo + WhatsApp desde $15,000 MXN; sistema mensual con campañas y CRM desde $10,000 MXN/mes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060a08; --bg2:#0a120d; --panel:#0d1710; --panel2:#111e14;
+    --ink:#eef7ef; --muted:#a7bca9; --faint:#728775;
+    --green:#3dff7a; --green2:#17c964; --lime:#c6ff6b; --amber:#ffc857;
+    --line:rgba(61,255,122,.16); --line2:rgba(238,247,239,.09);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden;
+    min-height:100svh;display:flex;flex-direction:column}
+  ::selection{background:var(--green);color:#04140a}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  .bgfx{position:fixed;inset:0;width:100%;max-width:100vw;overflow:hidden;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(23,201,100,.20),transparent 60%),
+      radial-gradient(700px 500px at -10% 30%,rgba(61,255,122,.08),transparent 60%),
+      linear-gradient(180deg,#07100a 0%,var(--bg) 45%)}
+  .bgfx::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+    background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+  header{border-bottom:1px solid var(--line2);background:rgba(6,10,8,.78);backdrop-filter:blur(14px)}
+  .nav{display:flex;align-items:center;gap:20px;min-height:68px}
+  .logo{font-weight:900;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  .logo span{color:var(--green)}
+  .logo small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.58rem;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
+  .back{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:999px;
+    border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.92rem;text-decoration:none}
+  .back:hover{color:var(--green);border-color:var(--green)}
+
+  main{flex:1}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start;padding:64px 0 72px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--green);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;background:rgba(61,255,122,.06)}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1;letter-spacing:-.035em;font-weight:900;margin:24px 0 18px}
+  h1 .hl{color:var(--green)}
+  .lede{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--muted);max-width:32em;margin:0 0 34px}
+  .lede strong{color:var(--ink)}
+
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .checks li{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line2);border-radius:16px;background:rgba(13,23,16,.55)}
+  .checks .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;color:var(--green);
+    border:1px solid var(--line);border-radius:8px;padding:5px 8px;height:fit-content;white-space:nowrap}
+  .checks b{display:block;font-size:1.02rem;margin-bottom:2px}
+  .checks p{margin:0;color:var(--muted);font-size:.95rem}
+  .proof{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--faint);line-height:1.9}
+  .proof b{color:var(--green);font-weight:600}
+
+  .pricing{margin-top:34px;border-top:1px solid var(--line2);padding-top:24px}
+  .pricing h3{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--faint);margin:0 0 6px;font-weight:600}
+  .pricing ul{list-style:none;margin:0;padding:0}
+  .pricing li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;
+    padding:15px 0;border-bottom:1px solid var(--line2)}
+  .pricing .what b{display:block;font-size:1.02rem}
+  .pricing .what span{color:var(--muted);font-size:.92rem}
+  .pricing .price{font-family:"IBM Plex Mono",monospace;font-size:.95rem;color:var(--green);
+    font-weight:600;white-space:nowrap}
+  .pricing .price small{color:var(--faint);font-weight:500}
+  .pricing .note{color:var(--faint);font-size:.88rem;margin:14px 0 0}
+
+  .panel{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:26px;padding:30px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .panel-head .t{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--green)}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+  .panel h2{font-size:1.55rem;letter-spacing:-.02em;margin:0 0 4px}
+  .panel .sub{color:var(--muted);font-size:.96rem;margin:0 0 24px}
+
+  form{display:grid;gap:18px}
+  .field{display:grid;gap:8px}
+  .field label,.field legend{font-weight:700;font-size:.94rem}
+  .field label .opt{color:var(--faint);font-weight:500;font-size:.85rem}
+  fieldset.field{border:0;margin:0;padding:0}
+  input[type="text"],input[type="email"],input[type="tel"],textarea{
+    width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:1px solid var(--line2);
+    background:rgba(6,10,8,.65);color:var(--ink);font:inherit;font-size:1rem;outline:none;
+    transition:border-color .15s,box-shadow .15s}
+  textarea{min-height:96px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:var(--faint)}
+  input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(61,255,122,.18)}
+  .hint{font-size:.85rem;color:var(--faint);margin:0}
+  .error{display:none;font-size:.88rem;color:var(--amber);margin:0;font-weight:600}
+  .field.invalid input,.field.invalid textarea{border-color:var(--amber)}
+  .field.invalid .error{display:block}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{position:relative}
+  .chip input{position:absolute;inset:0;cursor:pointer;margin:0;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:999px}
+  .chip span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.93rem;background:rgba(6,10,8,.5);
+    transition:border-color .15s,color .15s,background .15s}
+  .chip:hover span{border-color:var(--line);color:var(--ink)}
+  .chip input:checked + span{background:var(--green);border-color:var(--green);color:#04140a;font-weight:800}
+  .chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(61,255,122,.35)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:14px 24px;border-radius:999px;
+    background:var(--green);color:#04140a;font-weight:800;font-size:1.02rem;text-decoration:none;border:1px solid var(--green);
+    transition:transform .15s,background .15s;width:100%}
+  .btn:hover{background:var(--lime);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);min-height:48px;font-size:.96rem}
+  .btn.ghost:hover{border-color:var(--green);color:var(--green);background:transparent}
+  .send-note{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--faint);text-align:center;margin:0;line-height:1.7}
+  .send-note a{color:var(--muted)}
+
+  .done{display:none;text-align:left}
+  .done.show{display:block}
+  .done .ok{width:54px;height:54px;border-radius:50%;border:1px solid var(--green);background:rgba(61,255,122,.1);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .done .ok svg{width:26px;height:26px;stroke:var(--green)}
+  .done h2{margin-bottom:8px}
+  .done p{color:var(--muted);margin:0 0 14px}
+  .done .summary{border:1px solid var(--line2);border-radius:14px;background:rgba(6,10,8,.6);
+    padding:16px 18px;font-family:"IBM Plex Mono",monospace;font-size:.84rem;line-height:1.8;color:var(--muted);
+    white-space:pre-wrap;word-break:break-word;margin-bottom:20px}
+  .done .actions{display:grid;gap:11px}
+
+  footer{border-top:1px solid var(--line2);padding:26px 0 34px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;
+    font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--faint)}
+  .foot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+  .foot a:hover{color:var(--green)}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr;gap:40px;padding:44px 0 56px}
+    .panel{padding:24px 20px}
+    .checks li{padding:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .eyebrow i,.live i{animation:none}
+    .btn{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/martech/">Axioma<span>/Dx</span><small>Martech · CRM · IA</small></a>
+    <a class="back" href="/martech/">← Volver</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap grid">
+    <section>
+      <span class="eyebrow"><i></i>Clientes que se pierden en el camino</span>
+      <h1>¿Dónde se te está <span class="hl">fugando</span> el ingreso?</h1>
+      <p class="lede">Mensajes sin respuesta, cotizaciones que nadie sigue, pauta que no sabes si vende. Antes de venderte una herramienta, revisamos tu <strong>captación</strong>, tus <strong>conversaciones</strong> y tu <strong>medición</strong>, y te decimos con datos dónde está la fuga. Sin humo: sales con un mapa claro de qué arreglar primero.</p>
+
+      <ul class="checks">
+        <li>
+          <span class="n">01</span>
+          <div><b>Captación</b><p>De dónde llegan tus oportunidades y cuánto te cuesta cada una.</p></div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div><b>Conversaciones</b><p>WhatsApp, redes y CRM: quién responde, en cuánto tiempo y qué se pierde.</p></div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div><b>Medición</b><p>Si tus números conectan la pauta con la venta, o solo cuentan clics.</p></div>
+        </li>
+      </ul>
+
+      <p class="proof">
+        <b>7,624</b> oportunidades nuevas al mes para nuestros clientes<br>
+        ✓ Certificación en WhatsApp API
+      </p>
+
+      <div class="pricing">
+        <h3>Inversión, sin letra chica</h3>
+        <ul>
+          <li>
+            <div class="what"><b>Diagnóstico inicial</b><span>El de esta página: mapa de fugas y qué arreglar primero.</span></div>
+            <span class="price">Sin costo</span>
+          </li>
+          <li>
+            <div class="what"><b>Implementación Kommo + WhatsApp</b><span>CRM, canales conectados y automatización de seguimiento.</span></div>
+            <span class="price"><small>desde</small> $15,000 <small>MXN</small></span>
+          </li>
+          <li>
+            <div class="what"><b>Sistema mensual</b><span>Campañas en Meta conectadas al CRM, con medición de ROAS real.</span></div>
+            <span class="price"><small>desde</small> $10,000 <small>MXN/mes</small></span>
+          </li>
+        </ul>
+        <p class="note">El alcance exacto se define en el diagnóstico, según tu operación. Sin sorpresas después.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="formTitle">
+      <div id="formWrap">
+        <div class="panel-head">
+          <span class="t">Formulario corto</span>
+          <span class="live"><i></i>2 minutos</span>
+        </div>
+        <h2 id="formTitle">Solicita tu diagnóstico de fugas comerciales</h2>
+        <p class="sub">Cuatro datos y te contactamos. Es gratuito y sin compromiso de compra.</p>
+
+        <form id="diagForm" novalidate>
+          <div class="field" id="f-nombre">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. María González">
+            <p class="error">Escribe tu nombre para saber a quién contactar.</p>
+          </div>
+
+          <div class="field" id="f-empresa">
+            <label for="empresa">Empresa o negocio</label>
+            <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Ej. Hotel Brisa del Mar">
+            <p class="error">Escribe el nombre de tu empresa o negocio.</p>
+          </div>
+
+          <div class="field" id="f-contacto">
+            <label for="contacto">WhatsApp o correo</label>
+            <input id="contacto" name="contacto" type="text" autocomplete="email" placeholder="Ej. 999 123 4567 o tu@correo.com">
+            <p class="error">Déjanos un WhatsApp o correo válido para responderte.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>¿Qué quieres mejorar?</legend>
+            <div class="chips" role="radiogroup" aria-label="Qué quieres mejorar">
+              <label class="chip"><input type="radio" name="interes" value="Captación de clientes" checked><span>Captación</span></label>
+              <label class="chip"><input type="radio" name="interes" value="CRM + WhatsApp"><span>CRM + WhatsApp</span></label>
+              <label class="chip"><input type="radio" name="interes" value="Chatbots con IA"><span>Chatbots con IA</span></label>
+              <label class="chip"><input type="radio" name="interes" value="Campañas en Meta"><span>Campañas en Meta</span></label>
+              <label class="chip"><input type="radio" name="interes" value="Recorrido virtual 360°"><span>Recorrido virtual</span></label>
+              <label class="chip"><input type="radio" name="interes" value="No sé, quiero el diagnóstico completo"><span>No sé todavía</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="mensaje">Cuéntanos en una línea <span class="opt">(opcional)</span></label>
+            <textarea id="mensaje" name="mensaje" placeholder="Ej. Recibimos muchos mensajes por WhatsApp pero se nos pierden las cotizaciones."></textarea>
+          </div>
+
+          <button class="btn" type="submit">Solicitar diagnóstico de fugas →</button>
+          <p class="send-note">Al enviar se abre tu correo con los datos listos<br>para <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a>. Solo tienes que darle «Enviar».</p>
+        </form>
+      </div>
+
+      <div class="done" id="doneWrap" aria-live="polite">
+        <div class="ok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>Listo, tu correo quedó preparado</h2>
+        <p>Se abrió tu aplicación de correo con la solicitud lista. Dale <strong>«Enviar»</strong> y te contactamos para agendar el diagnóstico.</p>
+        <div class="summary" id="summaryBox"></div>
+        <div class="actions">
+          <button class="btn ghost" type="button" id="copyBtn">Copiar mis datos</button>
+          <button class="btn ghost" type="button" id="againBtn">Corregir o enviar otro</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Axioma/Dx — Martech, CRM y automatización comercial en México</span>
+    <span>
+      <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://axiomadx.com" target="_blank" rel="noopener">axiomadx.com</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('diagForm');
+  var formWrap = document.getElementById('formWrap');
+  var doneWrap = document.getElementById('doneWrap');
+  var summaryBox = document.getElementById('summaryBox');
+  var lastSummary = '';
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  function setInvalid(id, bad){
+    document.getElementById(id).classList.toggle('invalid', bad);
+    return !bad;
+  }
+
+  function looksLikeContact(v){
+    if (v.indexOf('@') > -1) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    var digits = v.replace(/\D/g, '');
+    return digits.length >= 10 && digits.length <= 15;
+  }
+
+  ['nombre','empresa','contacto'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){
+      document.getElementById('f-' + id).classList.remove('invalid');
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre = val('nombre'), empresa = val('empresa'),
+        contacto = val('contacto'), mensaje = val('mensaje');
+    var interesEl = form.querySelector('input[name="interes"]:checked');
+    var interes = interesEl ? interesEl.value : 'Diagnóstico completo';
+
+    var ok = true;
+    ok = setInvalid('f-nombre', nombre.length < 2) && ok;
+    ok = setInvalid('f-empresa', empresa.length < 2) && ok;
+    ok = setInvalid('f-contacto', !looksLikeContact(contacto)) && ok;
+    if (!ok){
+      var firstBad = form.querySelector('.field.invalid input');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var lines = [
+      'Hola, quiero pedir un diagnóstico Axioma/Dx.',
+      '',
+      'Nombre: ' + nombre,
+      'Empresa: ' + empresa,
+      'WhatsApp / correo: ' + contacto,
+      'Quiero mejorar: ' + interes
+    ];
+    if (mensaje) lines.push('Mi caso en una línea: ' + mensaje);
+    var body = lines.join('\n');
+    var subject = 'Diagnóstico Axioma/Dx — ' + empresa;
+
+    lastSummary = lines.slice(2).join('\n');
+    summaryBox.textContent = lastSummary;
+
+    var mail = document.createElement('a');
+    mail.href = 'mailto:contacto@axiomadx.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(mail);
+    mail.click();
+    document.body.removeChild(mail);
+
+    formWrap.style.display = 'none';
+    doneWrap.classList.add('show');
+    doneWrap.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    function done(){ btn.textContent = '✓ Datos copiados'; setTimeout(function(){ btn.textContent = 'Copiar mis datos'; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = lastSummary; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    doneWrap.classList.remove('show');
+    formWrap.style.display = '';
+    document.getElementById('nombre').focus();
+  });
+})();
+</script>
+</body>
+</html>
