@@ -204,7 +204,9 @@
   .svc-row p{margin:0;color:var(--muted);font-size:1rem}
   .svc-row p strong{color:var(--ink)}
   .sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-  .sector{border:1px solid var(--line2);border-radius:var(--radius);padding:26px;background:rgba(13,23,16,.55)}
+  .sector{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--radius);padding:26px;background:rgba(13,23,16,.55)}
+  .sector ul{margin-bottom:22px}
+  .sector .btn{margin-top:auto;width:100%}
   .sector .icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(61,255,122,.1);color:var(--green);margin-bottom:16px}
   .sector .icon svg{width:26px;height:26px}
   .sector h3{margin:0 0 8px;font-size:1.18rem;letter-spacing:-.01em}
@@ -357,7 +359,7 @@
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow"><i></i> Hoteles · Automotriz · Inmuebles en México</span>
+        <span class="eyebrow"><i></i> Industrial · Residencial y hotelería · Automotriz en México</span>
         <h1>Tu cliente está decidiendo <span class="hl">sin conocer tu espacio</span></h1>
         <p class="lede">Con fotos sueltas tiene que imaginar la habitación, la distribución o el piso de ventas —y decide con dudas. <strong>Hacemos recorridos virtuales Matterport 360 desde 200&nbsp;m²</strong> para que recorra tu espacio antes de visitarlo o reservar: <strong>embebible en tu página web</strong>, compartible en redes sociales y <strong>conectado a la captación de leads en tu CRM y WhatsApp</strong>. Quien recorre, puede cotizar. Un solo equipo, desde Mérida, Yucatán, para todo México.</p>
         <div class="cta-row">
@@ -444,20 +446,34 @@
       <p class="kicker">02 · Sectores</p>
       <h2>Donde el espacio <span class="hl">es el argumento de venta</span></h2>
       <div class="body-copy">
-        <p>El tour 360 conviene cuando el cliente decide mejor si puede recorrer el lugar antes de visitarlo, reservar o agendar. Estos son los tres sectores donde lo aplicamos:</p>
+        <p>El tour 360 conviene cuando el cliente decide mejor si puede recorrer el lugar antes de visitarlo, reservar o agendar. Estos son los tres sectores donde lo aplicamos —cada ficha trae su ejemplo real para recorrerlo:</p>
       </div>
       <div class="sector-grid">
         <div class="sector">
           <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V10l5 3V10l5 3V6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v15"/><path d="M8 17h2M13 17h2M8 13.5h.01M13 13.5h.01"/></svg>
+          </div>
+          <h3>Industrial</h3>
+          <p>Plantas, almacenes y salas de exhibición técnica no se explican con fotos sueltas. El recorrido muestra <strong>áreas completas y conectadas</strong> —equipo, operación e instalaciones— para que el cliente evalúe tu capacidad antes de la visita, y su solicitud entra a tu CRM y WhatsApp.</p>
+          <ul>
+            <li>Instalaciones y equipo recorribles en contexto</li>
+            <li>Áreas de operación, exhibición y servicio conectadas</li>
+            <li>Solicitudes de cotización a tu CRM y WhatsApp</li>
+          </ul>
+          <a class="btn ghost" href="https://my.matterport.com/show/?m=SvXpSPbDLps" target="_blank" rel="noopener noreferrer">Ver ejemplo: EDM Equipo Hospitalario <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="sector">
+          <div class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M15 21V11h4a2 2 0 0 1 2 2v8"/><path d="M9 9h2M9 13h2M9 17h2"/></svg>
           </div>
-          <h3>Hoteles</h3>
-          <p>El huésped reserva lo que puede imaginar. El recorrido muestra <strong>habitaciones, lobby y amenidades</strong> tal como son, y la solicitud de cotización entra a tu CRM y WhatsApp de reservaciones.</p>
+          <h3>Residencial y hotelería</h3>
+          <p>El huésped reserva —y el comprador visita— lo que puede imaginar. El recorrido muestra <strong>habitaciones, distribución, lobby y amenidades</strong> tal como son, filtra curiosos y la cotización entra a tu CRM y WhatsApp.</p>
           <ul>
-            <li>Tipos de habitación recorribles, no solo fotografiados</li>
+            <li>Tipos de habitación y distribución recorribles</li>
             <li>Áreas comunes y amenidades en contexto</li>
-            <li>Cotización conectada a tu canal directo</li>
+            <li>Cotización o visita conectada a tu canal directo</li>
           </ul>
+          <a class="btn ghost" href="https://my.matterport.com/show/?m=2oK8CJes9VY" target="_blank" rel="noopener noreferrer">Ver ejemplo: Lomas de Cocoyoc <span aria-hidden="true">↗</span></a>
         </div>
         <div class="sector">
           <div class="icon" aria-hidden="true">
@@ -470,18 +486,7 @@
             <li>Taller y área de servicio que generan confianza</li>
             <li>Solicitudes de informes a tu CRM y WhatsApp</li>
           </ul>
-        </div>
-        <div class="sector">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
-          </div>
-          <h3>Inmuebles</h3>
-          <p>En venta o renta, el recorrido filtra curiosos: llega a la visita presencial <strong>quien ya conoce la distribución</strong> y aun así quiere verlo. Menos visitas, mejor calificadas.</p>
-          <ul>
-            <li>Distribución y acabados sin visitar el inmueble</li>
-            <li>Enlace listo para portales, web y redes</li>
-            <li>Interesados registrados en tu CRM</li>
-          </ul>
+          <a class="btn ghost" href="https://my.matterport.com/show/?m=gArC2zewnz6" target="_blank" rel="noopener noreferrer">Ver ejemplo: Peugeot Aeropuerto <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="flow" aria-label="Flujo del tour a la venta">
@@ -500,22 +505,22 @@
       </div>
       <div class="example-grid">
         <article class="example">
-          <span class="cat">Automotriz</span>
-          <h3>Peugeot Aeropuerto</h3>
-          <p>Una agencia automotriz recorrida en 360°: el prospecto conoce el espacio y genera confianza antes de visitarlo en persona.</p>
-          <a class="btn" href="https://my.matterport.com/show/?m=gArC2zewnz6" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="example">
-          <span class="cat">Industrial</span>
+          <span class="cat">1 · Industrial</span>
           <h3>EDM Equipo Hospitalario</h3>
-          <p>Instalaciones de equipo hospitalario en un recorrido navegable: áreas completas y conectadas, no fotos sueltas.</p>
+          <p>Instalaciones industriales de equipo hospitalario en un recorrido navegable: el cliente recorre áreas completas y conectadas, evalúa equipo y operación, y llega a cotizar con el espacio ya conocido —no con fotos sueltas.</p>
           <a class="btn" href="https://my.matterport.com/show/?m=SvXpSPbDLps" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
         </article>
         <article class="example">
-          <span class="cat">Residencial</span>
+          <span class="cat">2 · Residencial y hotelería</span>
           <h3>Lomas de Cocoyoc</h3>
-          <p>Un inmueble residencial que se recorre a distancia: distribución y espacios claros antes de agendar la visita presencial.</p>
+          <p>Un inmueble residencial que se recorre a distancia, como se recorrería un hotel: distribución, habitaciones y espacios claros antes de reservar o agendar la visita presencial. Llega quien ya conoce el lugar.</p>
           <a class="btn" href="https://my.matterport.com/show/?m=2oK8CJes9VY" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="example">
+          <span class="cat">3 · Automotriz</span>
+          <h3>Peugeot Aeropuerto</h3>
+          <p>Una agencia automotriz recorrida en 360°: piso de ventas y áreas de servicio que el prospecto conoce antes de visitarla en persona, y que generan la confianza para pedir informes.</p>
+          <a class="btn" href="https://my.matterport.com/show/?m=gArC2zewnz6" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
         </article>
       </div>
       <p class="examples-note">Cada recorrido se abre en Matterport en una pestaña nueva. Así de directo queda el enlace de tu tour para compartirlo en tu web, redes sociales y campañas.</p>
