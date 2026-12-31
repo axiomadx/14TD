@@ -220,6 +220,14 @@
   .flow i{color:var(--green);font-style:normal}
   .cert-note{margin-top:18px;color:var(--faint);font-size:.94rem;max-width:46em}
   .cert-note strong{color:var(--muted)}
+  .example-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .example{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    background:linear-gradient(165deg,rgba(23,201,100,.10),var(--panel) 62%)}
+  .example .cat{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600}
+  .example h3{margin:10px 0 8px;font-size:1.35rem;letter-spacing:-.02em;line-height:1.15}
+  .example p{margin:0 0 22px;color:var(--muted);font-size:.97rem}
+  .example .btn{margin-top:auto;width:100%}
+  .examples-note{margin-top:18px;color:var(--faint);font-size:.94rem;max-width:46em}
   .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
   .step{border:1px solid var(--line2);border-radius:var(--radius);padding:22px 20px;background:rgba(13,23,16,.55)}
   .step .n{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--green);letter-spacing:.14em}
@@ -273,6 +281,7 @@
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .steps{grid-template-columns:repeat(2,1fr)}
     .sector-grid{grid-template-columns:1fr}
+    .example-grid{grid-template-columns:1fr}
   }
   @media (max-width:640px){
     .wrap{width:calc(100% - 32px)}
@@ -353,6 +362,7 @@
         <p class="lede">Con fotos sueltas tiene que imaginar la habitación, la distribución o el piso de ventas —y decide con dudas. <strong>Hacemos recorridos virtuales Matterport 360 desde 200&nbsp;m²</strong> para que recorra tu espacio antes de visitarlo o reservar: <strong>embebible en tu página web</strong>, compartible en redes sociales y <strong>conectado a la captación de leads en tu CRM y WhatsApp</strong>. Quien recorre, puede cotizar. Un solo equipo, desde Mérida, Yucatán, para todo México.</p>
         <div class="cta-row">
           <a class="btn" href="/diagnostico/">Solicitar diagnóstico de fugas comerciales</a>
+          <a class="btn ghost" href="#ejemplos">Ver ejemplos 360°</a>
           <a class="btn ghost" href="#que-incluye">Qué incluye</a>
           <span class="cta-note">o escríbenos a <a href="mailto:contacto@axiomadx.com">contacto@axiomadx.com</a></span>
         </div>
@@ -481,9 +491,40 @@
     </div>
   </section>
 
+  <section id="ejemplos">
+    <div class="wrap">
+      <p class="kicker">03 · Ejemplos</p>
+      <h2>Recorre tres tours <span class="hl">ya publicados</span></h2>
+      <div class="body-copy">
+        <p>Nada de maquetas: estos son recorridos Matterport reales. Ábrelos y navega cada espacio como lo haría tu cliente, desde el navegador y sin instalar ninguna aplicación.</p>
+      </div>
+      <div class="example-grid">
+        <article class="example">
+          <span class="cat">Automotriz</span>
+          <h3>Peugeot Aeropuerto</h3>
+          <p>Una agencia automotriz recorrida en 360°: el prospecto conoce el espacio y genera confianza antes de visitarlo en persona.</p>
+          <a class="btn" href="https://my.matterport.com/show/?m=gArC2zewnz6" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="example">
+          <span class="cat">Industrial</span>
+          <h3>EDM Equipo Hospitalario</h3>
+          <p>Instalaciones de equipo hospitalario en un recorrido navegable: áreas completas y conectadas, no fotos sueltas.</p>
+          <a class="btn" href="https://my.matterport.com/show/?m=SvXpSPbDLps" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="example">
+          <span class="cat">Residencial</span>
+          <h3>Lomas de Cocoyoc</h3>
+          <p>Un inmueble residencial que se recorre a distancia: distribución y espacios claros antes de agendar la visita presencial.</p>
+          <a class="btn" href="https://my.matterport.com/show/?m=2oK8CJes9VY" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="examples-note">Cada recorrido se abre en Matterport en una pestaña nueva. Así de directo queda el enlace de tu tour para compartirlo en tu web, redes sociales y campañas.</p>
+    </div>
+  </section>
+
   <section id="proceso">
     <div class="wrap">
-      <p class="kicker">03 · Proceso</p>
+      <p class="kicker">04 · Proceso</p>
       <h2>Cómo producimos tu tour, <span class="hl">paso a paso</span></h2>
       <div class="body-copy">
         <p>El orden importa: primero se define qué debe vender el recorrido, después se captura y al final se conecta con tu captación. <strong>Un tour sin siguiente paso es solo una visita bonita.</strong></p>
@@ -520,7 +561,7 @@
 
   <section id="para-quien">
     <div class="wrap">
-      <p class="kicker">04 · Para quién</p>
+      <p class="kicker">05 · Para quién</p>
       <h2>¿Te conviene un tour 360? <span class="hl">Y cuándo no</span></h2>
       <div class="body-copy">
         <p>El recorrido virtual es una herramienta poderosa para un problema específico: <strong>vender un espacio que el cliente necesita conocer antes de decidir</strong>. Si ese no es tu problema, te lo decimos antes de venderte nada.</p>
@@ -552,7 +593,7 @@
 
   <section id="faq">
     <div class="wrap">
-      <p class="kicker">05 · Preguntas frecuentes</p>
+      <p class="kicker">06 · Preguntas frecuentes</p>
       <h2>Lo que preguntan antes de <span class="hl">producir su tour</span></h2>
       <div class="faq">
         <details open>
