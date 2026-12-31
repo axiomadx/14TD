@@ -18,15 +18,15 @@
 <meta property="og:title" content="Tour virtual Matterport 360 para hoteles y negocios en México | Axioma/Dx">
 <meta property="og:description" content="Tu cliente decide sin conocer tu espacio y las fotos no le alcanzan. Recorridos virtuales 360 desde 200 m², embebibles en web y redes, conectados a captación de leads en CRM y WhatsApp. Un solo equipo, desde Mérida para todo México.">
 <meta property="og:url" content="https://www.axiomadx.com/servicios/tour-virtual/">
-<meta property="og:image" content="https://www.axiomadx.com/assets/og-axioma-dx.svg">
-<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image" content="https://www.axiomadx.com/assets/og-axioma-dx.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Axioma/Dx — Convertimos conversaciones en ingresos medibles.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tour virtual Matterport 360 para hoteles y negocios en México | Axioma/Dx">
 <meta name="twitter:description" content="Tu cliente decide sin conocer tu espacio y las fotos no le alcanzan. Recorridos virtuales 360 desde 200 m², embebibles en web y redes, conectados a captación de leads en CRM y WhatsApp.">
-<meta name="twitter:image" content="https://www.axiomadx.com/assets/og-axioma-dx.svg">
+<meta name="twitter:image" content="https://www.axiomadx.com/assets/og-axioma-dx.png">
 <meta name="twitter:image:alt" content="Axioma/Dx — Convertimos conversaciones en ingresos medibles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -204,9 +204,10 @@
   .svc-row p{margin:0;color:var(--muted);font-size:1rem}
   .svc-row p strong{color:var(--ink)}
   .sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-  .sector{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--radius);padding:26px;background:rgba(13,23,16,.55)}
-  .sector ul{margin-bottom:22px}
-  .sector .btn{margin-top:auto;width:100%}
+  .sector{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:var(--radius);padding:26px;background:rgba(13,23,16,.55);
+    text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s}
+  a.sector:hover{border-color:var(--green);background:rgba(61,255,122,.06)}
+  a.sector:focus-visible{outline:2px solid var(--green);outline-offset:3px}
   .sector .icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(61,255,122,.1);color:var(--green);margin-bottom:16px}
   .sector .icon svg{width:26px;height:26px}
   .sector h3{margin:0 0 8px;font-size:1.18rem;letter-spacing:-.01em}
@@ -223,8 +224,10 @@
   .cert-note{margin-top:18px;color:var(--faint);font-size:.94rem;max-width:46em}
   .cert-note strong{color:var(--muted)}
   .example-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-  .example{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  .example{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);padding:26px;scroll-margin-top:92px;
     background:linear-gradient(165deg,rgba(23,201,100,.10),var(--panel) 62%)}
+  .example:target{border-color:var(--green);box-shadow:0 0 0 2px rgba(61,255,122,.45),0 24px 60px rgba(0,0,0,.45)}
+  .example:target .btn{box-shadow:0 0 0 3px rgba(61,255,122,.55)}
   .example .cat{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600}
   .example h3{margin:10px 0 8px;font-size:1.35rem;letter-spacing:-.02em;line-height:1.15}
   .example p{margin:0 0 22px;color:var(--muted);font-size:.97rem}
@@ -446,10 +449,10 @@
       <p class="kicker">02 · Sectores</p>
       <h2>Donde el espacio <span class="hl">es el argumento de venta</span></h2>
       <div class="body-copy">
-        <p>El tour 360 conviene cuando el cliente decide mejor si puede recorrer el lugar antes de visitarlo, reservar o agendar. Estos son los tres sectores donde lo aplicamos —cada ficha trae su ejemplo real para recorrerlo:</p>
+        <p>El tour 360 conviene cuando el cliente decide mejor si puede recorrer el lugar antes de visitarlo, reservar o agendar. Estos son los tres sectores donde lo aplicamos. <strong>Toca una ficha</strong> y te llevamos en esta misma página a su tour 360 de ejemplo:</p>
       </div>
       <div class="sector-grid">
-        <div class="sector">
+        <a class="sector" href="#tour-edm" aria-label="Industrial: ir al tour 360 de EDM Equipo Hospitalario">
           <div class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V10l5 3V10l5 3V6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v15"/><path d="M8 17h2M13 17h2M8 13.5h.01M13 13.5h.01"/></svg>
           </div>
@@ -460,9 +463,8 @@
             <li>Áreas de operación, exhibición y servicio conectadas</li>
             <li>Solicitudes de cotización a tu CRM y WhatsApp</li>
           </ul>
-          <a class="btn ghost" href="https://my.matterport.com/show/?m=SvXpSPbDLps" target="_blank" rel="noopener noreferrer">Ver ejemplo: EDM Equipo Hospitalario <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="sector">
+        </a>
+        <a class="sector" href="#tour-cocoyoc" aria-label="Residencial y hotelería: ir al tour 360 de Lomas de Cocoyoc">
           <div class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"/><path d="M15 21V11h4a2 2 0 0 1 2 2v8"/><path d="M9 9h2M9 13h2M9 17h2"/></svg>
           </div>
@@ -473,9 +475,8 @@
             <li>Áreas comunes y amenidades en contexto</li>
             <li>Cotización o visita conectada a tu canal directo</li>
           </ul>
-          <a class="btn ghost" href="https://my.matterport.com/show/?m=2oK8CJes9VY" target="_blank" rel="noopener noreferrer">Ver ejemplo: Lomas de Cocoyoc <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="sector">
+        </a>
+        <a class="sector" href="#tour-peugeot" aria-label="Automotriz: ir al tour 360 de Peugeot Aeropuerto">
           <div class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5L5 17z"/><path d="M3 17v2h2v-2M19 17v2h2v-2"/><circle cx="7.5" cy="14.5" r=".5"/><circle cx="16.5" cy="14.5" r=".5"/><path d="M3 21h18"/></svg>
           </div>
@@ -486,8 +487,7 @@
             <li>Taller y área de servicio que generan confianza</li>
             <li>Solicitudes de informes a tu CRM y WhatsApp</li>
           </ul>
-          <a class="btn ghost" href="https://my.matterport.com/show/?m=gArC2zewnz6" target="_blank" rel="noopener noreferrer">Ver ejemplo: Peugeot Aeropuerto <span aria-hidden="true">↗</span></a>
-        </div>
+        </a>
       </div>
       <div class="flow" aria-label="Flujo del tour a la venta">
         <span><b>Tour 360</b> en tu web y redes</span><i>→</i><span>el prospecto recorre el espacio</span><i>→</i><span>pide información por <b>WhatsApp</b></span><i>→</i><span>oportunidad en tu <b>CRM</b></span><i>→</i><span><b>seguimiento y cierre</b></span>
@@ -504,19 +504,19 @@
         <p>Nada de maquetas: estos son recorridos Matterport reales. Ábrelos y navega cada espacio como lo haría tu cliente, desde el navegador y sin instalar ninguna aplicación.</p>
       </div>
       <div class="example-grid">
-        <article class="example">
+        <article class="example" id="tour-edm">
           <span class="cat">1 · Industrial</span>
           <h3>EDM Equipo Hospitalario</h3>
           <p>Instalaciones industriales de equipo hospitalario en un recorrido navegable: el cliente recorre áreas completas y conectadas, evalúa equipo y operación, y llega a cotizar con el espacio ya conocido —no con fotos sueltas.</p>
           <a class="btn" href="https://my.matterport.com/show/?m=SvXpSPbDLps" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="example">
+        <article class="example" id="tour-cocoyoc">
           <span class="cat">2 · Residencial y hotelería</span>
           <h3>Lomas de Cocoyoc</h3>
           <p>Un inmueble residencial que se recorre a distancia, como se recorrería un hotel: distribución, habitaciones y espacios claros antes de reservar o agendar la visita presencial. Llega quien ya conoce el lugar.</p>
           <a class="btn" href="https://my.matterport.com/show/?m=2oK8CJes9VY" target="_blank" rel="noopener noreferrer">Recorrer en 360° <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="example">
+        <article class="example" id="tour-peugeot">
           <span class="cat">3 · Automotriz</span>
           <h3>Peugeot Aeropuerto</h3>
           <p>Una agencia automotriz recorrida en 360°: piso de ventas y áreas de servicio que el prospecto conoce antes de visitarla en persona, y que generan la confianza para pedir informes.</p>
