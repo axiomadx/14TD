@@ -41,9 +41,13 @@
     --radius:20px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+    scroll-padding-top:92px;overflow-x:hidden}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden;overflow-x:clip}
+  img,svg{max-width:100%}
+  a,button,summary,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(61,255,122,.18)}
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
   ::selection{background:var(--green);color:#04140a}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
@@ -125,6 +129,11 @@
   .lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);max-width:34em;margin:0 0 30px}
   .lede strong{color:var(--ink)}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  /* arriba manda un solo CTA: la acción secundaria va como enlace de
+     texto, no como segundo botón compitiendo con el primario */
+  .cta-secondary{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 6px;
+    color:var(--muted);font-weight:700;text-decoration:none}
+  .cta-secondary:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
   .cta-note{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--faint)}
 
   /* panel dashboard */
@@ -175,6 +184,7 @@
   .route h3{margin:0;font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
   .route p{margin:0;color:var(--muted);flex:1}
   .route .btn{align-self:flex-start;margin-top:10px}
+  .route .more-link{align-self:flex-start;margin-top:6px}
 
   .proof{margin-top:36px;border:1px solid var(--line);border-radius:18px;background:rgba(61,255,122,.05);
     padding:20px 26px;font-size:clamp(1rem,1.7vw,1.18rem);font-weight:700;line-height:1.5;text-align:center}
@@ -279,8 +289,15 @@
   /* ficha de metodología y atribución */
   .methodology{margin-top:26px;border:1px solid var(--line2);border-radius:var(--radius);
     padding:26px 30px;background:var(--panel)}
-  .methodology h3{margin:0 0 14px;font-size:1.15rem;letter-spacing:-.02em}
-  .methodology ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
+  .methodology h3{margin:0 0 10px;font-size:1.15rem;letter-spacing:-.02em}
+  /* resumen de dos líneas a la vista; el detalle completo vive en el
+     desplegable, sin perderse para quien audita las cifras */
+  .methodology .method-summary{margin:0;color:var(--muted);max-width:72em}
+  .methodology .method-summary strong{color:var(--ink)}
+  .methodology details{border-bottom:0;margin-top:8px}
+  .methodology summary{min-height:44px;padding:10px 0 4px;font-size:.98rem;color:var(--green)}
+  .methodology summary:hover{text-decoration:underline;text-underline-offset:4px}
+  .methodology ul{margin:12px 0 4px;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
   .methodology li{padding-left:22px;position:relative}
   .methodology li::before{content:"→";position:absolute;left:0;color:var(--green);
     font-family:"IBM Plex Mono",monospace}
@@ -300,6 +317,14 @@
   .sector .stat .n{font-size:2rem;font-weight:900;letter-spacing:-.03em;color:var(--lime);line-height:1}
   .sector .stat .d{color:var(--faint);font-size:.86rem;margin-top:5px}
   .sector .names{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);line-height:1.7}
+  /* testimonio: no es una métrica dura de ROAS/ingresos */
+  .sector .stat.testimonial{border:1px dashed rgba(255,200,87,.45);border-radius:14px;
+    padding:16px 18px;background:rgba(255,200,87,.05)}
+  .sector .stat.testimonial .tag-testimonio{display:inline-block;font-family:"IBM Plex Mono",monospace;
+    font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);
+    border:1px solid rgba(255,200,87,.45);border-radius:999px;padding:4px 9px;margin-bottom:10px}
+  .sector .stat.testimonial .n{color:var(--ink);font-size:1.55rem}
+  .sector .stat.testimonial .d{color:var(--muted)}
 
   .sector-more{margin-top:22px;border:1px dashed var(--line);border-radius:var(--radius);padding:22px 28px;
     display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;background:rgba(61,255,122,.04)}
@@ -457,11 +482,200 @@
     .chip{padding:14px;min-height:98px;font-size:.95rem}
     .chip:last-child{padding:14px}
   }
+  /* ===== optimización móvil =====
+     Misma página y mismo diseño; solo reacomodo, tamaños y áreas
+     táctiles para visita en teléfono (320–960 px). */
+  @media (hover:none){
+    .btn:hover,.offer:hover,.sector:hover{transform:none}
+    .svc-row:hover{background:transparent}
+  }
+  @media (max-width:960px){
+    html{scroll-padding-top:136px}
+    header{backdrop-filter:blur(10px)}
+    .bgfx::after{background-size:56px 56px}
+    .hero{padding:48px 0 24px}
+    .hero-grid{gap:36px}
+    .panel{width:100%}
+    /* el menú abierto nunca tapa toda la pantalla: desplaza dentro
+       del encabezado fijo */
+    nav.links{max-height:calc(100dvh - 148px);overflow-y:auto;overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch}
+    .dropdown a{min-height:52px;justify-content:center}
+    .more-link{min-height:44px}
+    .foot-links a{min-height:44px}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    /* encabezado compacto: marca + menú en una fila y el CTA
+       principal a todo el ancho en la segunda, sin aplastarse */
+    .nav{gap:8px;padding-block:8px;min-height:0}
+    .logo{font-size:1.12rem}
+    .logo small{font-size:.5rem;letter-spacing:.12em}
+    .nav-toggle{width:44px;height:44px;flex:0 0 auto}
+    .nav .btn.nav-cta{width:100%;min-height:46px;padding:10px 12px;font-size:.9rem;line-height:1.25}
+    .hero{padding:34px 0 18px}
+    .eyebrow{font-size:.66rem;letter-spacing:.12em;line-height:1.5;padding:7px 12px;
+      border-radius:18px;max-width:100%}
+    .eyebrow i{flex:0 0 auto}
+    h1{font-size:clamp(2.3rem,11.5vw,3.2rem);line-height:1.02;margin:20px 0 16px;overflow-wrap:break-word}
+    .lede{font-size:1.02rem;margin-bottom:24px}
+    /* un solo CTA principal a todo el ancho; el secundario, debajo
+       y centrado, sin competir ni apretar al primario */
+    .cta-row{flex-direction:column;align-items:stretch;gap:6px}
+    .cta-row .btn{width:100%;min-height:54px;padding:14px 18px;font-size:1rem;white-space:normal;text-align:center}
+    .cta-secondary{justify-content:center;min-height:48px;padding:10px}
+    /* panel de resultados */
+    .panel{padding:20px 18px;border-radius:22px}
+    .panel-head{flex-wrap:wrap;gap:6px 12px;margin-bottom:16px}
+    .panel-head .t{font-size:.66rem;letter-spacing:.12em}
+    .big-metric{gap:6px 14px;padding-bottom:16px}
+    .big-metric .num{font-size:clamp(2.5rem,13vw,3.2rem);min-width:0}
+    .big-metric .lbl{flex:1 1 150px;font-size:.96rem}
+    .big-metric .lbl small{font-size:.68rem;letter-spacing:.04em}
+    .daily-kpi{margin-top:14px;padding:14px 16px}
+    .daily-kpi .n{font-size:2.6rem}
+    .daily-kpi .d{margin-left:14px;padding-left:14px;font-size:.95rem}
+    .roas-head{margin-top:20px}
+    /* nombre y valor arriba, barra a todo el ancho abajo: la barra
+       ya no queda reducida a una franja en pantallas angostas */
+    .roas-rows{gap:14px}
+    .roas-row{grid-template-columns:1fr auto;grid-template-areas:"name val" "bar bar";gap:6px 12px}
+    .roas-row .name{grid-area:name}
+    .roas-row .bar{grid-area:bar}
+    .roas-row .val{grid-area:val;font-size:1rem}
+    .panel-foot{gap:10px;margin-top:18px}
+    .mini{padding:14px}
+    .mini .n{font-size:1.35rem;overflow-wrap:break-word}
+    .decision{margin-top:28px;padding:22px 20px;border-radius:22px}
+    .decision h2{margin-bottom:16px}
+    .route{padding:20px}
+    .route .more-link{min-height:48px}
+    .proof{margin-top:28px;padding:18px;font-size:1rem;line-height:1.55}
+    .clients{margin-top:40px;padding:16px 0}
+    .clients .track{gap:36px}
+    section{padding-top:56px}
+    .sec-head{margin-bottom:28px;gap:14px}
+    h2{font-size:clamp(1.85rem,8.5vw,2.4rem)}
+    .sec-sub{font-size:1rem}
+    .svc-row{grid-template-columns:36px 1fr;gap:10px 14px;padding:22px 4px}
+    .svc-row .idx{font-size:.8rem;padding-top:4px}
+    .svc-row h3{font-size:1.22rem}
+    .svc-row p{font-size:.98rem}
+    .tag{font-size:.7rem;padding:6px 10px}
+    .statement{margin-top:44px;padding:26px 22px;border-radius:22px}
+    .statement p.big{font-size:clamp(1.55rem,7vw,2rem)}
+    .statement p.small{font-size:1rem}
+    .offer,.card,.sector,.methodology,.partner{padding:22px 20px;border-radius:18px}
+    .offer .icon,.sector .icon{width:46px;height:46px;border-radius:13px}
+    .case{padding:16px 0}
+    .case-top{gap:10px}
+    .case-top .hotel{font-size:1rem}
+    .case-top .roas{font-size:1.45rem}
+    /* simulador: casos en dos columnas parejas y control grande
+       para el dedo */
+    .sim .case-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:22px}
+    .case-btn{min-height:48px;padding:10px 8px;font-size:.92rem}
+    .sim .amount{font-size:1.9rem}
+    input[type=range]{height:44px}
+    .sim-out{padding:18px}
+    .sim-out .n{font-size:clamp(1.8rem,9vw,2.3rem)}
+    .methodology summary{min-height:48px}
+    .cta-band{padding:20px}
+    .cta-band .btn{width:100%;min-height:52px}
+    .sector{gap:12px}
+    .sector h3{font-size:1.3rem}
+    .sector .stat .n{font-size:1.7rem}
+    .sector-more{padding:20px}
+    .step{padding:24px 20px 28px}
+    .step h3{margin-top:18px}
+    .stack{gap:28px}
+    .chip{padding:14px;min-height:96px;font-size:.94rem}
+    .alliance{gap:14px}
+    .partner h3.partner-logo{min-height:92px;padding:14px 16px}
+    .partner-logo img{height:64px}
+    .partner-logo .logo-axioma{font-size:clamp(1.7rem,8vw,2.1rem)}
+    .alliance-flow{padding:18px;font-size:.78rem}
+    summary{font-size:1rem;min-height:56px;padding:14px 2px}
+    details p{margin-inline:2px}
+    .final{margin:64px 0 48px;padding:36px 20px;border-radius:24px}
+    .final p{font-size:1rem;margin:16px auto 24px}
+    .contact-line{justify-content:center;text-align:center}
+    .contact-line a{display:inline-flex;align-items:center;min-height:44px}
+    footer{padding-top:44px}
+    .foot-grid{gap:26px 20px}
+    .foot-bottom{flex-direction:column;align-items:flex-start;gap:6px;
+      padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .foot-bottom a{display:inline-flex;align-items:center;min-height:36px}
+  }
+  @media (max-width:380px){
+    .wrap{width:calc(100% - 24px)}
+    .logo small{font-size:.46rem;letter-spacing:.09em}
+    .nav .btn.nav-cta{font-size:.92rem}
+    /* en lo más angosto, el KPI diario y las mini-fichas se apilan
+       en vez de apretarse */
+    .daily-kpi{flex-direction:column;align-items:flex-start;gap:8px}
+    .daily-kpi .d{margin-left:0;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+    .panel-foot{grid-template-columns:1fr}
+    .case-btn{font-size:.88rem}
+    .foot-grid{gap:22px 16px}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none}
     .bar i{transition:none}
+  }
+
+  /* ===== blindaje anti-recorte: zoom y fuente grande del teléfono =====
+     Con la fuente del sistema ampliada (accesibilidad de Android) el
+     texto crece pero el ancho de pantalla no. Sin esto, el contenido
+     mínimo de cada columna empuja el panel —y los valores de ROAS—
+     fuera por la derecha. Aquí cada columna puede encoger por debajo
+     de su contenido y cada texto largo se parte antes que salirse;
+     con fuente normal nada cambia de aspecto. */
+  .hero-grid>*,.decision-grid>*,.results-grid>*,.offer-grid>*,.stack>*,
+  .stack-chips>*,.alliance>*,.sectors>*,.steps>*,.panel-foot>*,
+  .foot-grid>*,.svc-row>*,.roas-row>*,.sec-head>*{min-width:0}
+  .panel{max-width:100%;overflow:hidden}
+  .clients{max-width:100%}
+  .nav{flex-wrap:wrap}
+  nav.links{flex-wrap:wrap;min-width:0}
+  .dropdown{max-width:calc(100vw - 32px)}
+  .btn{white-space:normal;text-align:center;max-width:100%}
+  .more-link{flex-wrap:wrap;overflow-wrap:break-word;max-width:100%}
+  .panel-head,.case-top{flex-wrap:wrap}
+  .daily-kpi{flex-wrap:wrap}
+  .roas-head .d{flex:1 1 12em;min-width:0}
+  .big-metric .lbl,.daily-kpi .d,.panel-head .t,.case-top .hotel,
+  .mini .d,.chip,.sector .names,.methodology li,.partner li,
+  .body-link{overflow-wrap:break-word}
+  .mini .n{overflow-wrap:anywhere}
+  h1,h2,h3,.lede,.proof,.statement p.big,.eyebrow{overflow-wrap:break-word}
+  .eyebrow{max-width:100%}
+  input[type=range]{min-width:0}
+  @media (max-width:960px){
+    .hero-grid,.results-grid,.stack,.offer-grid,.decision-grid,
+    .alliance,.sectors{grid-template-columns:minmax(0,1fr)}
+    .steps,.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .svc-row{grid-template-columns:44px minmax(0,1fr)}
+    .big-metric .num{min-width:0}
+    .logo{min-width:0}
+    .logo small{white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+  }
+  @media (max-width:640px){
+    .panel-foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .roas-row{grid-template-columns:minmax(0,1fr) auto}
+    .roas-row .name,.roas-row .name small{overflow-wrap:break-word}
+    .daily-kpi .d{flex:1 1 10em}
+    .tag{white-space:normal;text-align:center}
+    .sim .case-btns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .case-btn{overflow-wrap:break-word}
+    .steps{grid-template-columns:minmax(0,1fr)}
+    .partner-logo .logo-axioma{white-space:normal;overflow-wrap:anywhere}
+    summary{overflow-wrap:break-word}
+  }
+  @media (max-width:380px){
+    .panel-foot{grid-template-columns:minmax(0,1fr)}
   }
 </style>
 <script type="application/ld+json">
@@ -535,7 +749,7 @@
         "@type": "Country",
         "name": "México"
       },
-      "description": "No somos un CRM: implementamos el sistema que convierte conversaciones en ingresos medibles. Nuestros clientes generan 7,624 oportunidades nuevas al mes; 470 en un día típico de operación. ROAS (ingresos atribuidos entre inversión en pauta), diciembre de 2026 con corte al 29 de diciembre en hoteles: Hotel Principal 12.17x, Hotel Roble 8.04x, EDM 6.87x, Hotel Block 3.21x. EDM logró más de 90 servicios ganados en Dic 26."
+      "description": "No somos un CRM: implementamos el sistema que convierte conversaciones en ingresos medibles. Nuestros clientes generan 7,624 oportunidades nuevas al mes; 470 en un día típico de operación. ROAS (ingresos atribuidos entre inversión en pauta), Dic 26: Hotel Principal 12.17x, Hotel Roble 8.04x, EDM 6.87x, Hotel Block 3.21x. EDM logró más de 90 servicios ganados en Dic 26."
     },
     {
       "@type": "Service",
@@ -622,7 +836,7 @@
           "name": "¿Cómo se mide el éxito?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Con números y términos definidos: un lead captado es un contacto registrado; una conversación atendida es un intercambio atendido por el bot o el equipo; una oportunidad nueva es el prospecto que entra al CRM como oportunidad comercial. Nuestros clientes actuales generan 7,624 oportunidades nuevas al mes; en un día típico de operación suman 470. La cifra diaria suma el ritmo de los clientes activos ese día y la mensual es el total reportado del mes, por eso la mensual no equivale a 470 por 30 días. El ROAS se calcula como ingresos atribuidos a las campañas entre inversión en pauta, por cliente; las cifras publicadas son de diciembre de 2026, con corte al 29 de diciembre en los hoteles."
+            "text": "Con números y términos definidos: un lead captado es un contacto registrado; una conversación atendida es un intercambio atendido por el bot o el equipo; una oportunidad nueva es el prospecto que entra al CRM como oportunidad comercial. Nuestros clientes actuales generan 7,624 oportunidades nuevas al mes; en un día típico de operación suman 470. La cifra diaria suma el ritmo de los clientes activos ese día y la mensual es el total reportado del mes, por eso la mensual no equivale a 470 por 30 días. El ROAS se calcula como ingresos atribuidos a las campañas entre inversión en pauta, por cliente; las cifras publicadas son de Dic 26."
           }
         }
       ]
@@ -673,8 +887,7 @@
         <p class="lede">Si tus leads se enfrían sin respuesta ni seguimiento, este es el sistema que lo corrige. <strong>Martech, CRM y automatización comercial en México.</strong> No somos un CRM: implementamos el sistema que convierte conversaciones en ingresos medibles. Somos un solo equipo y trabajamos juntos en todo: producción de contenido, campañas en Meta, <a class="body-link" href="/servicios/tour-virtual/">recorridos virtuales</a>, captación, <a class="body-link" href="/servicios/chatbots-ia/">chatbots con I.A.</a>, automatización y <a class="body-link" href="/servicios/kommo/">CRM con WhatsApp</a> conectados como un solo motor comercial.</p>
         <div class="cta-row">
           <a class="btn long" href="/diagnostico/">Solicitar diagnóstico de fugas comerciales</a>
-          <a class="btn ghost" href="#resultados">Ver resultados ↓</a>
-          <a class="btn ghost" href="#servicios">Qué hacemos</a>
+          <a class="cta-secondary" href="#resultados">Ver resultados <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -685,7 +898,7 @@
         </div>
         <div class="big-metric">
           <span class="num">+<span id="convCount"><span class="metric-real">7,624</span><span class="metric-visual" aria-hidden="true" data-visual="7,624"></span></span></span>
-          <span class="lbl">oportunidades nuevas acumuladas para nuestros clientes<small>ACUMULADO RECALIBRADO EL 30 DE DICIEMBRE DE 2026 · BASE 7,624 · +470 POR DÍA DE OPERACIÓN</small></span>
+          <span class="lbl">oportunidades nuevas acumuladas desde el 30 de diciembre de 2026<small>CONTADOR ACUMULADO · BASE 7,624 EL 30 DIC 2026 · RITMO ACTUAL: 7,624 AL MES · 470 EN UN DÍA TÍPICO</small></span>
         </div>
         <div class="daily-kpi" role="text" aria-label="Nuestros clientes reciben 470 oportunidades nuevas en un día típico de operación">
           <span class="n" aria-hidden="true">470</span>
@@ -693,7 +906,7 @@
         </div>
         <div class="roas-head">
           <span class="t">ROAS por cliente</span>
-          <span class="d">ingresos atribuidos ÷ inversión en pauta · dic. 2026, corte 29 dic en hoteles</span>
+          <span class="d">ingresos atribuidos ÷ inversión en pauta · Dic 26</span>
         </div>
         <div class="roas-rows">
           <div class="roas-row">
@@ -736,17 +949,17 @@
         <article class="route">
           <h3>Ordenar ventas y operación</h3>
           <p>CRM, automatización, seguimiento y procesos para no perder oportunidades.</p>
-          <a class="btn ghost long" href="https://www.axiomadx.com/">Ir a Axioma/Dx →</a>
+          <a class="more-link" href="https://www.axiomadx.com/">Ir a Axioma/Dx <span aria-hidden="true">→</span></a>
         </article>
         <article class="route">
           <h3>Generar y convertir demanda medible</h3>
           <p>Campañas, conversaciones, CRM y medición conectados.</p>
-          <a class="btn long" href="/diagnostico/">Solicitar diagnóstico de fugas comerciales</a>
+          <a class="more-link" href="/diagnostico/">Solicitar diagnóstico de fugas comerciales <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
 
-    <p class="proof">7,624 oportunidades nuevas al mes para nuestros clientes —470 en un día típico de operación—; ROAS —ingresos atribuidos ÷ inversión en pauta, diciembre de 2026 con corte al 29 de diciembre en hoteles— Hotel Principal <span class="hl">12.17x</span>, Hotel Roble <span class="hl">8.04x</span>, EDM <span class="hl">6.87x</span>, Hotel Block <span class="hl">3.21x</span>. EDM logró <span class="hl">más de 90 servicios ganados en Dic 26</span>.</p>
+    <p class="proof">7,624 oportunidades nuevas al mes para nuestros clientes —470 en un día típico de operación—; ROAS —ingresos atribuidos ÷ inversión en pauta, Dic 26— Hotel Principal <span class="hl">12.17x</span>, Hotel Roble <span class="hl">8.04x</span>, EDM <span class="hl">6.87x</span>, Hotel Block <span class="hl">3.21x</span>. EDM logró <span class="hl">más de 90 servicios ganados en Dic 26</span>.</p>
 
     <div class="clients" aria-label="Clientes">
       <div class="track" id="clientTrack">
@@ -861,17 +1074,17 @@
     <div class="results-grid">
       <div class="card reveal">
         <h3>Casos de clientes</h3>
-        <p class="hint">ROAS por cliente = ingresos atribuidos a las campañas ÷ inversión en pauta. Cifras de diciembre de 2026 —hoteles con corte al 29 de diciembre—, con Martech + automatización comercial.</p>
+        <p class="hint">ROAS por cliente = ingresos atribuidos a las campañas ÷ inversión en pauta. Cifras de Dic 26, con Martech + automatización comercial.</p>
         <div class="case">
           <div class="case-top">
-            <span class="hotel">Hotel Principal<small>Hotelería · dic. 2026, corte 29 dic · 375 leads · 11 ventas</small></span>
+            <span class="hotel">Hotel Principal<small>Hotelería · Dic 26 · 375 leads · 11 ventas</small></span>
             <span class="roas"><span data-roas-kpi="12.17"><span class="metric-real">12.17x</span><span class="metric-visual" aria-hidden="true" data-visual="12.17x"></span></span><small>ROAS</small></span>
           </div>
           <div class="bar"><i data-w="100"></i></div>
         </div>
         <div class="case">
           <div class="case-top">
-            <span class="hotel">Hotel Roble<small>Hotelería · dic. 2026, corte 29 dic · 504 leads · 11 reservas</small></span>
+            <span class="hotel">Hotel Roble<small>Hotelería · Dic 26 · 504 leads · 11 reservas</small></span>
             <span class="roas"><span data-roas-kpi="8.04"><span class="metric-real">8.04x</span><span class="metric-visual" aria-hidden="true" data-visual="8.04x"></span></span><small>ROAS</small></span>
           </div>
           <div class="bar"><i data-w="66"></i></div>
@@ -885,21 +1098,21 @@
         </div>
         <div class="case">
           <div class="case-top">
-            <span class="hotel">Hotel Block<small>Hotelería · dic. 2026, corte 29 dic · 636 leads · 4 ventas</small></span>
+            <span class="hotel">Hotel Block<small>Hotelería · Dic 26 · 636 leads · 4 ventas</small></span>
             <span class="roas"><span data-roas-kpi="3.21"><span class="metric-real">3.21x</span><span class="metric-visual" aria-hidden="true" data-visual="3.21x"></span></span><small>ROAS</small></span>
           </div>
           <div class="bar"><i data-w="26"></i></div>
         </div>
-        <p class="fineprint">ROAS = ingresos atribuidos a las campañas ÷ inversión en pauta, calculado por cliente. Cifras de clientes actuales, diciembre de 2026 (hoteles con corte al 29 de diciembre). EDM logró más de 90 servicios ganados en Dic 26.</p>
+        <p class="fineprint">ROAS = ingresos atribuidos a las campañas ÷ inversión en pauta, calculado por cliente. Cifras de clientes actuales, Dic 26. EDM logró más de 90 servicios ganados en Dic 26.</p>
         <a class="more-link" href="/casos/hoteles/">Ver el caso completo de hoteles →</a>
       </div>
 
       <div class="card sim reveal">
         <h3>¿Qué significaría para ti?</h3>
-        <p class="hint">Elige un caso y mueve la inversión para dimensionar el retorno.</p>
+        <p class="hint">Elige un caso y mueve la inversión para dimensionar el retorno. Por defecto, Hotel Principal (hotelería, Dic 26).</p>
         <div class="case-btns" role="group" aria-label="Elegir caso de ROAS">
-          <button class="case-btn" data-roas="6.87" data-name="EDM" aria-pressed="true">EDM · 6.87x</button>
-          <button class="case-btn" data-roas="12.17" data-name="Hotel Principal" aria-pressed="false">Principal · 12.17x</button>
+          <button class="case-btn" data-roas="12.17" data-name="Hotel Principal" aria-pressed="true">Principal · 12.17x</button>
+          <button class="case-btn" data-roas="6.87" data-name="EDM" aria-pressed="false">EDM · 6.87x</button>
           <button class="case-btn" data-roas="8.04" data-name="Hotel Roble" aria-pressed="false">Roble · 8.04x</button>
           <button class="case-btn" data-roas="3.21" data-name="Hotel Block" aria-pressed="false">Block · 3.21x</button>
         </div>
@@ -908,20 +1121,24 @@
         <input type="range" id="invest" min="5000" max="20000" step="1000" value="10000" aria-label="Inversión publicitaria mensual">
         <div class="range-ends mono" aria-hidden="true"><span>$5,000</span><span>$20,000</span></div>
         <div class="sim-out">
-          <div class="n" id="returnOut">$68,700</div>
-          <div class="d" id="returnDesc">en ingresos atribuidos, con el ROAS de EDM (6.87x).</div>
+          <div class="n" id="returnOut">$121,700</div>
+          <div class="d" id="returnDesc">en ingresos atribuidos, con el ROAS de Hotel Principal (12.17x, Dic 26).</div>
         </div>
-        <p class="fineprint">Simulador ilustrativo: aplica el ROAS de cada caso (ingresos atribuidos ÷ inversión en pauta, diciembre de 2026, hoteles con corte al 29 de diciembre) a tu inversión. No es una garantía de resultados: tu retorno depende de tu mercado, oferta y operación.</p>
+        <p class="fineprint">Simulador ilustrativo: aplica el ROAS de cada caso (ingresos atribuidos ÷ inversión en pauta, Dic 26) a tu inversión. No es una garantía de resultados: tu retorno depende de tu mercado, oferta y operación.</p>
       </div>
     </div>
 
     <div class="methodology reveal">
       <h3>Metodología y atribución</h3>
-      <ul>
+      <p class="method-summary">Medimos con términos definidos y atribución en el CRM: cada lead se rastrea del anuncio a la venta registrada, y el ROAS es <strong>ingresos atribuidos ÷ inversión en pauta</strong> por cliente (Dic 26). El contador es <strong>acumulado desde el 30 dic 2026</strong>; la referencia es <strong>7,624 oportunidades nuevas al mes</strong>, 470 en un día típico.</p>
+      <details>
+        <summary>Ver detalle de metodología y atribución</summary>
+        <ul>
         <li><strong>Términos:</strong> lead captado = contacto registrado; conversación atendida = intercambio atendido por el bot o el equipo; <strong>oportunidad nueva</strong> = prospecto que entra al CRM como oportunidad comercial. El contador del panel es <strong>acumulado</strong>: parte de una base de <strong>7,624</strong> recalibrada el <strong>30 de diciembre de 2026</strong> y suma <strong>+470 por día de operación</strong> desde el 31 de diciembre; no es la cifra mensual. La referencia mensual es <strong>7,624 oportunidades nuevas al mes</strong> y la diaria, <strong>470 en un día típico de operación</strong>: la diaria suma el ritmo de los clientes activos ese día y la mensual es el total reportado del mes, por eso la mensual no es 470 × 30.</li>
-        <li><strong>ROAS y periodo:</strong> ROAS = ingresos atribuidos a las campañas ÷ inversión en pauta, calculado por cliente; las cifras son de <strong>diciembre de 2026</strong>, con corte al <strong>29 de diciembre</strong> en los hoteles; EDM logró <strong>más de 90 servicios ganados en Dic 26</strong>. Los +3,000 leads de Design Week son del festival 2026, con un pico de ≈250 registros en un día; el detalle de KPIs y la gráfica de registros diarios están en el <a class="body-link" href="/casos/design-week/">caso Design Week</a>. El 3x de Conexión Consular es de 3 meses, según su testimonio.</li>
+        <li><strong>ROAS y periodo:</strong> ROAS = ingresos atribuidos a las campañas ÷ inversión en pauta, calculado por cliente; las cifras son de <strong>Dic 26</strong>; EDM logró <strong>más de 90 servicios ganados en Dic 26</strong>. Los +3,000 leads de Design Week son del festival 2026, con un pico de ≈250 registros en un día; el detalle de KPIs y la gráfica de registros diarios están en el <a class="body-link" href="/casos/design-week/">caso Design Week</a>. El 3x de Conexión Consular es un <strong>testimonio</strong> sobre consultas de nuevos clientes en 3 meses; no es ROAS ni ingresos atribuidos y no se mezcla con las métricas duras de arriba.</li>
         <li><strong>Atribución:</strong> cada campaña queda conectada con el CRM, así que cada lead se rastrea desde el anuncio que lo trajo, por la conversación atendida, hasta la venta registrada; los ingresos atribuidos son los de ese recorrido.</li>
-      </ul>
+        </ul>
+      </details>
     </div>
 
     <div class="cta-band reveal">
@@ -955,7 +1172,7 @@
           <a class="more-link" href="/casos/hoteles/">Ver caso de hoteles →</a><br>
           <a class="body-link" href="/blog/reservaciones-hotel-whatsapp/">Cómo automatizar las reservaciones por WhatsApp</a>
         </div>
-        <div class="stat"><div class="n">hasta 12.17x</div><div class="d">de ROAS en clientes hoteleros (ingresos atribuidos ÷ inversión en pauta, dic. 2026, corte 29 dic)</div></div>
+        <div class="stat"><div class="n">hasta 12.17x</div><div class="d">de ROAS en clientes hoteleros (ingresos atribuidos ÷ inversión en pauta, Dic 26)</div></div>
       </article>
 
       <article class="sector reveal">
@@ -986,7 +1203,7 @@
         <h3>Salud</h3>
         <p>Automatización comercial para equipos médicos y estudios clínicos: captación ordenada, respuesta inmediata y trazabilidad de cada prospecto.</p>
         <p class="names">EDM · EQUIPOS MÉDICOS<br>Y ESTUDIOS CLÍNICOS</p>
-        <div class="stat"><div class="n">6.87x</div><div class="d">de ROAS en campañas de EDM (ingresos atribuidos ÷ inversión en pauta, dic. 2026) · +90 servicios ganados en Dic 26</div></div>
+        <div class="stat"><div class="n">6.87x</div><div class="d">de ROAS en campañas de EDM (ingresos atribuidos ÷ inversión en pauta, Dic 26) · +90 servicios ganados en Dic 26</div></div>
       </article>
 
       <article class="sector reveal">
@@ -1006,7 +1223,7 @@
         <h3>Gestión de trámites</h3>
         <p>Captación, calificación y seguimiento de prospectos para servicios donde cada consulta necesita respuesta clara y oportuna.</p>
         <p class="names">CONEXIÓN CONSULAR<br>GESTIÓN DE TRÁMITES</p>
-        <div class="stat"><div class="n">3x</div><div class="d">en consultas de nuevos clientes en 3 meses, según su testimonio</div></div>
+        <div class="stat testimonial"><span class="tag-testimonio">Testimonio del cliente</span><div class="n">“3x en consultas”</div><div class="d">Consultas de nuevos clientes en 3 meses, según su testimonio. No es ROAS ni ingresos atribuidos.</div></div>
       </article>
     </div>
     <div class="sector-more reveal">
@@ -1133,7 +1350,7 @@
       </details>
       <details>
         <summary>¿Cómo se mide el éxito?</summary>
-        <p>Con números y términos definidos: un <strong>lead captado</strong> es un contacto registrado; una <strong>conversación atendida</strong> es un intercambio atendido por el bot o el equipo; una <strong>oportunidad nueva</strong> es el prospecto que entra al CRM como oportunidad comercial. Nuestros clientes actuales generan <strong>7,624 oportunidades nuevas al mes</strong>; en un día típico de operación suman <strong>470</strong>. La cifra diaria suma el ritmo de los clientes activos ese día y la mensual es el total reportado del mes, por eso la mensual no equivale a 470 por 30 días. El ROAS se calcula como ingresos atribuidos a las campañas ÷ inversión en pauta, por cliente; las cifras publicadas son de diciembre de 2026, con corte al 29 de diciembre en los hoteles.</p>
+        <p>Con números y términos definidos: un <strong>lead captado</strong> es un contacto registrado; una <strong>conversación atendida</strong> es un intercambio atendido por el bot o el equipo; una <strong>oportunidad nueva</strong> es el prospecto que entra al CRM como oportunidad comercial. Nuestros clientes actuales generan <strong>7,624 oportunidades nuevas al mes</strong>; en un día típico de operación suman <strong>470</strong>. La cifra diaria suma el ritmo de los clientes activos ese día y la mensual es el total reportado del mes, por eso la mensual no equivale a 470 por 30 días. El ROAS se calcula como ingresos atribuidos a las campañas ÷ inversión en pauta, por cliente; las cifras publicadas son de Dic 26.</p>
       </details>
     </div>
   </section>
@@ -1186,7 +1403,6 @@
           <li><a href="/martech/">Inicio</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="#quienes-somos">Quiénes somos</a></li>
-          <li><a href="/diagnostico/">Solicitar diagnóstico de fugas comerciales</a></li>
         </ul>
       </nav>
     </div>
@@ -1454,13 +1670,13 @@
   var investOut = document.getElementById("investOut");
   var returnOut = document.getElementById("returnOut");
   var returnDesc = document.getElementById("returnDesc");
-  var roas = 6.87, caseName = "EDM";
+  var roas = 12.17, caseName = "Hotel Principal";
   function money(n){ return "$" + fmt(Math.round(n)); }
   function updateSim(){
     var v = parseInt(invest.value,10);
     investOut.textContent = money(v);
     returnOut.textContent = money(v*roas);
-    returnDesc.textContent = "en ingresos atribuidos, con el ROAS de " + caseName + " (" + roas.toFixed(2) + "x).";
+    returnDesc.textContent = "en ingresos atribuidos, con el ROAS de " + caseName + " (" + roas.toFixed(2) + "x, Dic 26).";
   }
   invest.addEventListener("input", updateSim);
   document.querySelectorAll(".case-btn").forEach(function(btn){
